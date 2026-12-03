@@ -502,6 +502,48 @@ test('slider validation with zod', async () => {
   expect(wrapper.find('.var-form-details__error-message').text()).toBe('slider value must be greater than 10')
 })
 
+test.each([
+  { value: 35, min: 0, max: 100, step: 1, expected: [45, 55] },
+  { value: -15, min: -50, max: 50, step: 1, expected: [-5, 5] },
+  { value: 0.35, min: 0, max: 1, step: 0.01, expected: [0.45, 0.55] },
+  { value: 10, updatedValue: 35, min: 0, max: 100, step: 1, expected: [45, 55] },
+])(
+  'slider preserves its drag offset after a stationary release: %o',
+  async ({ value, updatedValue, min, max, step, expected }) => {
+    const onEnd = vi.fn()
+    const wrapper = mount({
+      components: { VarSlider },
+      data: () => ({ value, min, max, step }),
+      methods: { onEnd },
+      template: '<var-slider v-model="value" :min="min" :max="max" :step="step" @end="onEnd" />',
+    })
+
+    try {
+      await delay()
+      if (updatedValue !== undefined) {
+        await wrapper.setData({ value: updatedValue })
+      }
+
+      const thumb = wrapper.find('.var-slider__horizontal-thumb')
+      await trigger(thumb, 'touchstart', 0, 0)
+      await trigger(document, 'touchend', 0, 0)
+      expect(onEnd).toHaveBeenLastCalledWith(updatedValue ?? value)
+      expect(wrapper.vm.value).toBe(updatedValue ?? value)
+
+      for (const nextValue of expected) {
+        await trigger(thumb, 'touchstart', 0, 0)
+        await trigger(document, 'touchmove', 20, 0)
+        await trigger(document, 'touchend', 20, 0)
+        expect(wrapper.vm.value).toBe(nextValue)
+        expect(onEnd).toHaveBeenLastCalledWith(nextValue)
+        expect(parseFloat(thumb.element.style.left)).toBeCloseTo(((nextValue - min) / (max - min)) * 100)
+      }
+    } finally {
+      wrapper.unmount()
+    }
+  },
+)
+
 describe('drag release after bounds change', () => {
   test('preserves an updated inactive thumb at release', async () => {
     const onEnd = vi.fn()
