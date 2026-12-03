@@ -500,7 +500,8 @@ export default defineComponent({
         thumbsProps[Thumbs.Second].percentValue = getPercent(modelValue[1])
         thumbsProps[Thumbs.Second].currentOffset = thumbsProps[Thumbs.Second].percentValue * unitWidth.value
       } else if (isNumber(modelValue)) {
-        thumbsProps[Thumbs.First].currentOffset = getPercent(modelValue) * unitWidth.value
+        thumbsProps[Thumbs.First].percentValue = getPercent(modelValue)
+        thumbsProps[Thumbs.First].currentOffset = thumbsProps[Thumbs.First].percentValue * unitWidth.value
       }
     }
 
