@@ -73,6 +73,7 @@ function switchLocale() {
 | `Traditional Chinese (HK)` | zh-HK | _Locale.zhHK_ | `v2.17.0` |
 | `Farsi` | fa-IR | _Locale.faIR_ | `v2.22.0` |
 | `Japanese` | ja-JP | _Locale.jaJP_ | `v3.9.0` |
+| `Arabic` | ar-EG | _Locale.arEG_ | `v3.21.0` |
 
 ## API
 
