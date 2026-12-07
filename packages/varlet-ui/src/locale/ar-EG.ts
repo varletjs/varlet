@@ -1,3 +1,4 @@
+import { toNumber } from '@varlet/shared'
 import { Message } from './index'
 
 export default {
@@ -100,6 +101,7 @@ export default {
   datePickerHint: 'حدد التاريخ',
   datePickerYearHint: 'حدد السنة',
   datePickerMonthHint: 'حدد الشهر',
+  datePickerFormatTitle: ({ weekName, monthName, day }) => `${weekName}, ${monthName} ${toNumber(day)}`,
   // pagination
   paginationItem: '',
   paginationPage: 'صفحة',

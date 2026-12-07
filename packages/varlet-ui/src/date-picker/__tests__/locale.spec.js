@@ -131,3 +131,35 @@ test.each([
   expect(title()).toBe(expected)
   expect(datePickerFormatTitle).not.toHaveBeenCalled()
 })
+
+test('formats the Arabic title with full weekday and month names through the global locale', async () => {
+  addLocale({ ...Locale.arEG })
+  wrapper = mount(DatePicker, { props: { modelValue: '2026-09-05' } })
+  expect(title()).toBe('السبت, سبتمبر 5')
+
+  Locale.use('zh-CN')
+  await wrapper.vm.$nextTick()
+  expect(title()).toBe('09-05 星期六')
+  Locale.use(customLocale)
+  await wrapper.vm.$nextTick()
+  expect(title()).toBe('السبت, سبتمبر 5')
+})
+
+test('formats the Arabic title with full names through LocaleProvider', async () => {
+  wrapper = mount(LocaleProvider, {
+    props: {
+      locale: 'ar-EG',
+      messages: {
+        'ar-EG': Locale.arEG,
+        'en-US': Locale.enUS,
+      },
+    },
+    slots: { default: () => h(DatePicker, { modelValue: '2026-09-05' }) },
+  })
+
+  expect(title()).toBe('السبت, سبتمبر 5')
+  await wrapper.setProps({ locale: 'en-US' })
+  expect(title()).toBe('Sat, Sep 5')
+  await wrapper.setProps({ locale: 'ar-EG' })
+  expect(title()).toBe('السبت, سبتمبر 5')
+})
