@@ -26,6 +26,14 @@ export type Message = {
   datePickerHint: string
   datePickerYearHint: string
   datePickerMonthHint: string
+  datePickerFormatTitle?: (date: {
+    year: string
+    month: Month
+    day: string
+    week: Week
+    monthName: string
+    weekName: string
+  }) => string
   // pagination
   paginationItem: string
   paginationPage: string
@@ -48,6 +56,7 @@ interface Locale {
   add(lang: string, message: Partial<Message>): void
   use(lang: string): void
   merge(lang: string, message: Partial<Message>): void
+  t(id: 'datePickerFormatTitle', options?: { locale?: string }): Message['datePickerFormatTitle']
   t(id: string, options?: { locale?: string }): string
 
   useLocale<T = Message>(): {
@@ -56,6 +65,7 @@ interface Locale {
     add(lang: string, message: Partial<T> & { lang?: string }): void
     use(lang: string): void
     merge(lang: string, message: Partial<T>): void
+    t<K extends keyof T>(id: K, options?: { locale?: string }): T[K]
     t(id: string, options?: { locale?: string }): string
   }
 }

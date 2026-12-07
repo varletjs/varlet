@@ -58,6 +58,18 @@ function switchLocale() {
 </template>
 ```
 
+### DatePicker 标题格式化
+
+语言包可以提供可选的 `datePickerFormatTitle` 函数，自定义单日期模式的标题。函数接收 `{ year, month, day, week, monthName, weekName }` 并返回字符串。`year`、`month`、`day` 为日期字符串，其中月、日补齐两位；`week` 为 `'0'`（周日）至 `'6'`（周六）的字符串。月份和星期名称来自当前语言包。
+
+```js
+Locale.merge('zh-CN', {
+  datePickerFormatTitle: ({ year, month, day, weekName }) => `${year}-${month}-${day} ${weekName}`
+})
+```
+
+传入 `LocaleProvider` 的语言包同样支持此函数。未提供函数时保留原有标题格式，范围和多选模式不受影响。
+
 ### 注意事项
 
 - `Locale.use` 操作的是单例语言实例，请不要在服务端使用，推荐用于客户端渲染的场景。

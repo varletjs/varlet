@@ -58,6 +58,18 @@ function switchLocale() {
 </template>
 ```
 
+### DatePicker title formatting
+
+Language packs can provide an optional `datePickerFormatTitle` function to customize the single-date title. It receives `{ year, month, day, week, monthName, weekName }` and returns a string. `year`, `month` and `day` are date strings (`month` and `day` are zero-padded), and `week` is a string from `'0'` (Sunday) to `'6'` (Saturday). The names come from the active language pack.
+
+```js
+Locale.merge('en-US', {
+  datePickerFormatTitle: ({ year, monthName, day }) => `${monthName} ${Number(day)}, ${year}`
+})
+```
+
+This also works with language packs passed to `LocaleProvider`. If the function is omitted, the existing title format is preserved. Range and multiple selections are unaffected.
+
 ### Notes
 
 - `Locale.use` operates on a singleton language instance context. Do not call it on the server. It is recommended for client-side rendering scenarios.
