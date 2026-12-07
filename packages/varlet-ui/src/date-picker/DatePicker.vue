@@ -273,6 +273,19 @@ export default defineComponent({
       const week: Week = WeekHeader.find((value) => value === `${weekIndex}`) as Week
       const weekName = (pt || t)('datePickerWeekDict')?.[week].name ?? ''
       const monthName = (pt || t)('datePickerMonthDict')?.[selectionState.selectedMonth].name ?? ''
+      const formatTitle = (pt || t)('datePickerFormatTitle')
+
+      if (typeof formatTitle === 'function') {
+        return formatTitle({
+          year: selectionState.selectedYear,
+          month: selectionState.selectedMonth,
+          day: selectionState.selectedDay,
+          week,
+          monthName,
+          weekName,
+        })
+      }
+
       const showDay = padStart(selectionState.selectedDay, 2, '0')
 
       if ((pt || t)('lang') === 'zh-CN') {

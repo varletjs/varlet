@@ -30,6 +30,14 @@ export type Message = {
   datePickerHint: string
   datePickerYearHint: string
   datePickerMonthHint: string
+  datePickerFormatTitle?: (date: {
+    year: string
+    month: Month
+    day: string
+    week: Week
+    monthName: string
+    weekName: string
+  }) => string
   // pagination
   paginationItem: string
   paginationPage: string
