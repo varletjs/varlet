@@ -1,3 +1,4 @@
+import { toNumber } from '@varlet/shared'
 import { mount } from '@vue/test-utils'
 import { afterEach, expect, test, vi } from 'vite-plus/test'
 import { h } from 'vue'
@@ -13,7 +14,7 @@ const title = () => wrapper.find('.var-date-picker__title-date').text()
 
 const fullNameMessage = {
   ...Locale.enUS,
-  datePickerFormatTitle: ({ weekName, monthName, day }) => `${weekName}, ${monthName} ${Number(day)}`,
+  datePickerFormatTitle: ({ weekName, monthName, day }) => `${weekName}, ${monthName} ${toNumber(day)}`,
 }
 
 const customLocale = 'date-picker-test'

@@ -107,7 +107,7 @@
 </template>
 
 <script lang="ts">
-import { call, error, isArray, toNumber, uniq } from '@varlet/shared'
+import { call, error, isArray, isFunction, toNumber, uniq } from '@varlet/shared'
 import { computed, defineComponent, reactive, ref, watch, type RendererNode } from 'vue'
 import { t } from '../locale'
 import { injectLocaleProvider } from '../locale-provider/provide'
@@ -275,7 +275,7 @@ export default defineComponent({
       const monthName = (pt || t)('datePickerMonthDict')?.[selectionState.selectedMonth].name ?? ''
       const formatTitle = (pt || t)('datePickerFormatTitle')
 
-      if (typeof formatTitle === 'function') {
+      if (isFunction(formatTitle)) {
         return formatTitle({
           year: selectionState.selectedYear,
           month: selectionState.selectedMonth,
