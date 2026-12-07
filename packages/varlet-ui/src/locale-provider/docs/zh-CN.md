@@ -5,7 +5,7 @@
 | 参数         | 说明   | 类型                     | 默认值 | 
 |--------------|---------------|--------------------------|---------| 
 | `locale` | 当前语言 | _string_ | `zh-CN`    |
-| `messages`    | 语言包      | _Record<string, Record<string, string>>_                 | `-`   |
+| `messages`    | 语言包      | _Record&lt;string, Partial&lt;Message&gt;&gt;_                 | `-`   |
 | `tag`    | 自定义标签名      | _string_                 | `div`   |
 
 ### 插槽

@@ -1,8 +1,9 @@
 import { keyInProvides } from '@varlet/use'
 import { inject, provide } from 'vue'
+import type { Message } from '../locale'
 
 export interface LocaleProvider {
-  t: (id: string) => string | undefined
+  t: <K extends keyof Message>(id: K) => Message[K] | undefined
 }
 
 export const LOCALE_PROVIDER_KEY = Symbol('LOCALE_PROVIDER_KEY')
