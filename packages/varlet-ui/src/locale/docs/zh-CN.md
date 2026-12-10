@@ -85,6 +85,7 @@ Locale.merge('zh-CN', {
 | `繁体中文(港)` | zh-HK | _Locale.zhHK_ | `v2.17.0` |
 | `波斯语` | fa-IR | _Locale.faIR_ | `v2.22.0` |
 | `日语` | ja-JP | _Locale.jaJP_ | `v3.9.0` |
+| `阿拉伯语` | ar-EG | _Locale.arEG_ | `v3.21.0` |
 
 ## API
 
