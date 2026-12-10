@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vite-plus/test'
-import { createApp, ref } from 'vue'
+import { createApp, nextTick, ref } from 'vue'
 import CollapseTransition from '..'
 import { delay } from '../../utils/test'
 import VarCollapseTransition from '../CollapseTransition'
@@ -54,5 +54,27 @@ describe('test collapseTransition props', () => {
     expect(content.attributes('style')).toBe('display: none;')
 
     wrapper.unmount()
+  })
+})
+
+describe('test collapseTransition unmount', () => {
+  test('collapseTransition unmount before the fallback transitionend', async () => {
+    const errors = []
+    const onRejection = (error) => errors.push(error)
+    process.on('unhandledRejection', onRejection)
+
+    const wrapper = mount(VarCollapseTransition, {
+      props: { expand: true },
+      slots: { default: () => 'test' },
+    })
+
+    await nextTick()
+    await new Promise(requestAnimationFrame)
+    await new Promise(requestAnimationFrame)
+    wrapper.unmount()
+    await delay(100)
+
+    process.off('unhandledRejection', onRejection)
+    expect(errors).toEqual([])
   })
 })
