@@ -82,6 +82,11 @@ export function useCollapseTransition(options: UseCollapseTransitionOptions) {
   }
 
   const handleTransitionEnd = (event?: TransitionEvent) => {
+    // the component may be unmounted before the fallback doubleRaf() resolves
+    if (!contentEl.value) {
+      return
+    }
+
     if (event && (event.target !== contentEl.value || event.propertyName !== 'height')) {
       return
     }
@@ -94,7 +99,7 @@ export function useCollapseTransition(options: UseCollapseTransitionOptions) {
       showContent.value = false
     }
 
-    contentEl.value!.style.height = ''
+    contentEl.value.style.height = ''
   }
 
   const handleTransitionStart = (event?: TransitionEvent) => {
