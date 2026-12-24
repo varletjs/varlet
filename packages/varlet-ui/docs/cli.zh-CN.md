@@ -94,6 +94,7 @@ varlet-cli gen
 | `icons` | 字体图标打包相关配置 | _[VarletConfigIcons](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | `-` |
 | `esbuild` | esbuild 配置 | _[VarletConfigEsbuild](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | `-` |
 | `seo` | seo 选项 | _[VarletConfigSeo](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | ` -` |
+| `llms` | llms.txt 与页面 Markdown 生成选项 | _[VarletConfigLlms](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | `{ enable: false, full: true }` |
 
 #### Menu
 
@@ -103,6 +104,19 @@ varlet-cli gen
 | `type` | menu 类型, 当 type 为 `1` 时表示分类 menu, 类型为 `2` 时 doc 字段匹配 src 下的组件文件, 类型为`3`时 doc 字段匹配 docs 下的 md 文件 | _MenuTypes_ | `-` |
 | `text` | menu 所展示的文字, 当设置国际化时可配置英文展示文字 | _Record<string, string>_ | `-` |
 | `useMobile` | 是否在当前文档页显示右侧手机预览, 如不填写, 默认取 config 中的 useMobile | _boolean_ | `-` |
+
+#### LLMs
+
+开启 `llms.enable` 后，`varlet-cli dev` 与 `varlet-cli build` 会在 Vite 启动/构建前生成 `public/llms.txt`、`public/<lang>/llms.txt`、每页 `public/<lang>/<doc>.md` 以及（除非 `full: false`）`llms-full.txt` 文件。
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `enable` | 是否生成 llms.txt 与页面 Markdown 文件 | _boolean_ | `false` |
+| `baseUrl` | 索引链接使用的站点源（例如 `https://varletjs.org`），开启 `enable` 时必填 | _string_ | `-` |
+| `full` | 是否生成 `llms-full.txt` | _boolean_ | `true` |
+| `descriptions` | 覆盖单页的一句话描述：`descriptions[doc][lang]` | _Record<string, Partial<Record<'zh-CN' \| 'en-US', string>>>_ | `-` |
+
+> 注意：`public/zh-CN`、`public/en-US` 下的 `*.md`、`llms.txt`、`llms-full.txt` 以及 `public/llms.txt`、`public/llms-full.txt` 均归生成器管理，手工放置的同名文件会在生成时被清理。若后续关闭 `llms.enable`，生成器不会删除此前已产生的文件，如需停止发布请手动删除这些文件。
 
 ### 自定义页面
 

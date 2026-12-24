@@ -30,7 +30,8 @@
   ],
   "scripts": {
     "build": "rimraf ./lib && tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "test": "vp test run --config ./vitest.config.ts"
   },
   "dependencies": {
     "@babel/core": "^7.25.2",
