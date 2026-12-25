@@ -302,7 +302,9 @@ export default defineComponent({
       const num = clamp(value, toNumber(props.min), toNumber(props.max))
       const isInteger = parseInt(`${num}`, 10) === num
 
-      return isInteger ? num : toNumber(num.toPrecision(5))
+      // 15 significant digits only strips float noise such as 0.1 + 0.2. A
+      // smaller count rounds long values like 1234.56 off the step grid.
+      return isInteger ? num : toNumber(num.toPrecision(15))
     }
 
     function hover(value: boolean, item: ThumbsListProps) {
