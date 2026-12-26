@@ -294,16 +294,28 @@ export default defineComponent({
       return ((value - toNumber(min)) / scope.value) * 100
     }
 
-    function toPrecision(value: number) {
+    function getDecimals(value: number) {
+      const [base, exponent = '0'] = `${value}`.toLowerCase().split('e')
+      return Math.max(0, (base.split('.')[1] ?? '').length - toNumber(exponent))
+    }
+
+    // `decimals` rounds a computed value (such as 501 * 0.1 - 50) back to the
+    // decimals of its operands. 15 significant digits only strips noise of the
+    // size of 0.1 + 0.2, and a smaller count rounds long values like 1234.56
+    // off the step grid.
+    function toPrecision(value: number, decimals?: number) {
       if (!isNumber(value)) {
         return 0
       }
 
-      const num = clamp(value, toNumber(props.min), toNumber(props.max))
+      let num = clamp(value, toNumber(props.min), toNumber(props.max))
+
+      if (decimals != null) {
+        num = toNumber(num.toFixed(Math.min(decimals, 15)))
+      }
+
       const isInteger = parseInt(`${num}`, 10) === num
 
-      // 15 significant digits only strips float noise such as 0.1 + 0.2. A
-      // smaller count rounds long values like 1234.56 off the step grid.
       return isInteger ? num : toNumber(num.toPrecision(15))
     }
 
@@ -335,10 +347,11 @@ export default defineComponent({
         rangeValue = type === Thumbs.First ? [curValue, modelValue[1]] : [modelValue[0], curValue]
       }
 
-      dragValue = toPrecision(curValue)
+      const decimals = Math.max(getDecimals(stepNumber), getDecimals(toNumber(min)))
+      dragValue = toPrecision(curValue, decimals)
 
       if (prevValue !== curValue) {
-        emitChange(range ? rangeValue.map((value) => toPrecision(value)) : dragValue)
+        emitChange(range ? rangeValue.map((value) => toPrecision(value, decimals)) : dragValue)
       }
     }
 
@@ -515,14 +528,18 @@ export default defineComponent({
 
     function moveFocusingThumb(offset: 1 | -1, value: number | number[]) {
       const stepValue = toNumber(props.step)
+      const stepDecimals = getDecimals(stepValue)
 
       if (isArray(value)) {
         const updatedFirstValue = value[0] + (focusingFirst.value ? offset * stepValue : 0)
         const updatedSecondValue = value[1] + (focusingSecond.value ? offset * stepValue : 0)
-        return [updatedFirstValue, updatedSecondValue].map(toPrecision)
+        return [
+          toPrecision(updatedFirstValue, Math.max(stepDecimals, getDecimals(value[0]))),
+          toPrecision(updatedSecondValue, Math.max(stepDecimals, getDecimals(value[1]))),
+        ]
       }
 
-      return toPrecision(value + offset * stepValue)
+      return toPrecision(value + offset * stepValue, Math.max(stepDecimals, getDecimals(value)))
     }
 
     function handleKeydown(event: KeyboardEvent) {

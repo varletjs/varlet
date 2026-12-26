@@ -607,4 +607,18 @@ describe('step precision', () => {
     expect(onChange).toHaveBeenLastCalledWith(1234.56)
     wrapper.unmount()
   })
+
+  test('drag keeps decimal steps exact in ranges that cross zero', async () => {
+    const onChange = vi.fn()
+    const wrapper = mount(VarSlider, { props: { modelValue: 0, min: -50, max: 50, step: 0.1, onChange } })
+    await delay()
+    const thumb = wrapper.find('.var-slider__horizontal-thumb')
+    await trigger(thumb, 'touchstart', 100, 0)
+    // offsetWidth is 200, so 0.2px is one step: 501 * 0.1 - 50
+    await trigger(document, 'touchmove', 100.2, 0)
+    await trigger(document, 'touchend', 100.2, 0)
+
+    expect(onChange).toHaveBeenLastCalledWith(0.1)
+    wrapper.unmount()
+  })
 })
