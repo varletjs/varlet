@@ -2,10 +2,8 @@ import { slash } from '@varlet/shared'
 import fse from 'fs-extra'
 import { getVarletConfig } from '../config/varlet.config.js'
 import {
-  DOCS_DIR_NAME,
   EXAMPLE_DIR_NAME,
   LOCALE_DIR_NAME,
-  ROOT_DOCS_DIR,
   ROOT_PAGES_DIR,
   SITE,
   SITE_DIR,
@@ -15,13 +13,23 @@ import {
   SRC_DIR,
 } from '../shared/constant.js'
 import { glob, isDir, outputFileSyncOnChange } from '../shared/fsUtils.js'
+import { compileLlms } from './compileLlms.js'
+import { COMPONENT_DOCS_RE, findComponentDocs, findRootDocs, ROOT_DOCS_RE } from './docs.js'
+
+export {
+  COMPONENT_DOCS_RE,
+  filterDraftDocs,
+  findComponentDocs,
+  findRootDocs,
+  hasDraftDoc,
+  isDraftDoc,
+  ROOT_DOCS_RE,
+} from './docs.js'
 
 const { copy } = fse
 
-const ROOT_DOCS_RE = /\/docs\/([-\w]+)\.([-\w]+)(?:.draft)?\.md/
 const PAGE_LOCALE_RE = /\/pages\/([-\w]+)\/locale\/([-\w]+)\.ts/
 const EXAMPLE_INDEX_RE = /\/([-\w]+)\/example\/index(?:.draft)?\.vue/
-const COMPONENT_DOCS_RE = /\/([-\w]+)\/docs\/([-\w]+)(?:.draft)?\.md/
 
 export function getExampleRoutePath(examplePath: string): string {
   return '/' + examplePath.match(EXAMPLE_INDEX_RE)?.[1]
@@ -57,14 +65,6 @@ export function hasDraftExample(examples: string[], example: string) {
   return examples.includes(example.replace('index.vue', 'index.draft.vue'))
 }
 
-export function isDraftDoc(doc: string) {
-  return doc.endsWith('.draft.md')
-}
-
-export function hasDraftDoc(docs: string[], doc: string) {
-  return docs.includes(doc.replace('.md', '.draft.md'))
-}
-
 export async function findExamples(draftMode: boolean): Promise<string[]> {
   const [examples, draftExamples] = await Promise.all([
     glob(`${SRC_DIR}/**/${EXAMPLE_DIR_NAME}/index.vue`),
@@ -75,22 +75,6 @@ export async function findExamples(draftMode: boolean): Promise<string[]> {
   return mergedExamples.filter((example) =>
     draftMode ? isDraftExample(example) || !hasDraftExample(mergedExamples, example) : !isDraftExample(example),
   )
-}
-
-export function filterDraftDocs(docs: string[], draftMode: boolean) {
-  return docs.filter((doc) => (draftMode ? isDraftDoc(doc) || !hasDraftDoc(docs, doc) : !isDraftDoc(doc)))
-}
-
-export async function findComponentDocs(draftMode: boolean): Promise<string[]> {
-  const componentDocs = await glob(`${SRC_DIR}/**/${DOCS_DIR_NAME}/*.md`)
-
-  return filterDraftDocs(componentDocs, draftMode)
-}
-
-export async function findRootDocs(draftMode: boolean): Promise<string[]> {
-  const rootDocs = await glob(`${ROOT_DOCS_DIR}/*.md`)
-
-  return filterDraftDocs(rootDocs, draftMode)
 }
 
 export async function findPageLocales(): Promise<string[]> {
@@ -203,5 +187,10 @@ export function buildSiteSource() {
 
 export async function buildSiteEntry(draftMode: boolean) {
   await getVarletConfig(true)
-  await Promise.all([buildMobileSiteRoutes(draftMode), buildPcSiteRoutes(draftMode), buildSiteSource()])
+  await Promise.all([
+    buildMobileSiteRoutes(draftMode),
+    buildPcSiteRoutes(draftMode),
+    buildSiteSource(),
+    compileLlms(draftMode),
+  ])
 }

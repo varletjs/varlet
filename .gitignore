@@ -33,6 +33,8 @@ packages/varlet-ui/umd
 packages/varlet-ui/coverage
 packages/varlet-ui/highlight
 packages/varlet-ui/public/icons
+packages/varlet-ui/public/llms.txt
+packages/varlet-ui/public/llms
 
 packages/varlet-ui-playground/site
 packages/varlet-ui-playground/public/varlet.esm.js

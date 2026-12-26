@@ -94,6 +94,7 @@ Also refer to `@varlet/ui` [varlet.config.mjs](https://github.com/varletjs/varle
 | `icons` | Font icon packaging related configurations | _[VarletConfigIcons](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts) _ | `-` |
 | `esbuild` | esbuild configuration | _[VarletConfigEsbuild](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | ` -` |
 | `seo` | seo options | _[VarletConfigSeo](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | ` -` |
+| `llms` | llms.txt and page Markdown generation options | _[VarletConfigLlms](https://github.com/varletjs/varlet/blob/dev/packages/varlet-cli/src/node/config/varlet.config.ts)_ | `{ enable: false, full: true }` |
 
 #### Menu
 
@@ -103,6 +104,19 @@ Also refer to `@varlet/ui` [varlet.config.mjs](https://github.com/varletjs/varle
 | `type` | The type of menu, when the type is `1`, it means the category menu, when the type is `2`, the doc field matches the component file under src, when the type is `3`, the doc field matches the md file under docs, required | _MenuTypes_ | `-` |
 | `text` | The text displayed in the menu, English display text can be configured when internationalization is set, required | _Record<string, string>_ | `-` |
 | `useMobile` | Whether to display the mobile phone preview on the right side on the current document page, if not filled, the default value is useMobile in config  | _boolean_ | `-` |
+
+#### LLMs
+
+When `llms.enable` is `true`, `varlet-cli dev` and `varlet-cli build` generate `public/llms.txt`, `public/llms/<lang>/llms.txt`, per-page `public/llms/<lang>/<doc>.md`, and (unless `full: false`) `public/llms/llms-full.txt` / `public/llms/<lang>/llms-full.txt` before Vite starts.
+
+| Parameter | Description | Type | Default |
+| --- | --- | --- | --- |
+| `enable` | Whether to generate llms.txt and page Markdown files | _boolean_ | `false` |
+| `baseUrl` | Site origin used to build absolute links (e.g. `https://varletjs.org`). Required when `enable` is `true` | _string_ | `-` |
+| `full` | Whether to generate `llms-full.txt` | _boolean_ | `true` |
+| `descriptions` | Override one-sentence descriptions per page: `descriptions[doc][lang]` | _Record<string, Partial<Record<'zh-CN' \| 'en-US', string>>>_ | `-` |
+
+> Note: `public/llms/` and `public/llms.txt` are managed by the generator. Any stale files inside `public/llms/` will be removed during generation, while other files and directories under `public/` are left untouched. Disabling `llms.enable` afterwards will not delete previously generated files; remove them manually if you no longer want them deployed.
 
 ### Custom pages
 
