@@ -84,13 +84,13 @@ export const getIsDisableSecond = (values: DisableProps): boolean => {
   if (max && !min) {
     const { hour: maxHour, minute: maxMinute, second: maxSecond } = getNumberTime(max)
 
-    isBetweenMinMax = (maxHour === hourNum && maxMinute < minute) || (maxMinute === minute && time > maxSecond)
+    isBetweenMinMax = maxHour === hourNum && (maxMinute < minute || (maxMinute === minute && time > maxSecond))
   }
 
   if (!max && min) {
     const { hour: minHour, minute: minMinute, second: minSecond } = getNumberTime(min)
 
-    isBetweenMinMax = (minHour === hourNum && minMinute > minute) || (minMinute === minute && time > minSecond)
+    isBetweenMinMax = minHour === hourNum && (minMinute > minute || (minMinute === minute && time < minSecond))
   }
 
   if (max && min) {
