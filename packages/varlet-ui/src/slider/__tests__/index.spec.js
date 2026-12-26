@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from 'vite-plus/test'
 import { createApp } from 'vue'
 import { z } from 'zod'
 import Slider from '..'
-import { delay, mockConsole, trigger } from '../../utils/test'
+import { delay, mockConsole, trigger, triggerKeyboard } from '../../utils/test'
 import VarSlider from '../Slider'
 
 const originalOffsetWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth')
@@ -575,6 +575,50 @@ describe('drag release after bounds change', () => {
     await trigger(document, 'touchend', 170, 0)
 
     expect(onEnd).toHaveBeenLastCalledWith(expected)
+    wrapper.unmount()
+  })
+})
+
+describe('step precision', () => {
+  test.each([
+    { modelValue: 1234.5, step: 0.01, max: 2000, expected: 1234.51 },
+    { modelValue: 12345, step: 0.5, max: 20000, expected: 12345.5 },
+  ])('keyboard keeps $expected on the step grid', async ({ modelValue, step, max, expected }) => {
+    const onChange = vi.fn()
+    const wrapper = mount(VarSlider, { props: { modelValue, step, max, onChange } })
+    await delay()
+    await wrapper.find('.var-slider__horizontal-thumb').trigger('focusin')
+    await triggerKeyboard(window, 'keydown', { key: 'ArrowRight' })
+
+    expect(onChange).toHaveBeenLastCalledWith(expected)
+    wrapper.unmount()
+  })
+
+  test('drag keeps the step grid for long values', async () => {
+    const onChange = vi.fn()
+    const wrapper = mount(VarSlider, { props: { modelValue: 0, step: 0.01, max: 2000, onChange } })
+    await delay()
+    const thumb = wrapper.find('.var-slider__horizontal-thumb')
+    await trigger(thumb, 'touchstart', 0, 0)
+    // offsetWidth is 200, so 123.456px lands on 1234.56
+    await trigger(document, 'touchmove', 123.456, 0)
+    await trigger(document, 'touchend', 123.456, 0)
+
+    expect(onChange).toHaveBeenLastCalledWith(1234.56)
+    wrapper.unmount()
+  })
+
+  test('drag keeps decimal steps exact in ranges that cross zero', async () => {
+    const onChange = vi.fn()
+    const wrapper = mount(VarSlider, { props: { modelValue: 0, min: -50, max: 50, step: 0.1, onChange } })
+    await delay()
+    const thumb = wrapper.find('.var-slider__horizontal-thumb')
+    await trigger(thumb, 'touchstart', 100, 0)
+    // offsetWidth is 200, so 0.2px is one step: 501 * 0.1 - 50
+    await trigger(document, 'touchmove', 100.2, 0)
+    await trigger(document, 'touchend', 100.2, 0)
+
+    expect(onChange).toHaveBeenLastCalledWith(0.1)
     wrapper.unmount()
   })
 })
