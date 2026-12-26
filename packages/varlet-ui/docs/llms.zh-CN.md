@@ -8,13 +8,13 @@ Varlet 遵循 [llms.txt](https://llmstxt.org) 规范提供面向大语言模型�
 
 | 文件 | 地址 | 说明 |
 | --- | --- | --- |
-| 根索引（英文） | `https://varletjs.org/llms.txt` | 与 `/en-US/llms.txt` 内容一致 |
-| 中文索引 | `https://varletjs.org/zh-CN/llms.txt` | 按文档菜单分组列出所有中文 Markdown 页面链接 |
-| 英文索引 | `https://varletjs.org/en-US/llms.txt` | 按文档菜单分组列出所有英文 Markdown 页面链接 |
-| 全量合集（英文） | `https://varletjs.org/llms-full.txt` | 与 `/en-US/llms-full.txt` 内容一致 |
-| 中文全量合集 | `https://varletjs.org/zh-CN/llms-full.txt` | 按索引顺序拼接全部中文文档页面 |
-| 英文全量合集 | `https://varletjs.org/en-US/llms-full.txt` | 按索引顺序拼接全部英文文档页面 |
-| 单页 Markdown | `https://varletjs.org/zh-CN/<doc>.md` / `/en-US/<doc>.md` | 对应文档页的 Markdown 原文，例如 `https://varletjs.org/zh-CN/button.md` |
+| 根索引（英文） | `https://varletjs.org/llms.txt` | 与 `/llms/en-US/llms.txt` 内容一致 |
+| 中文索引 | `https://varletjs.org/llms/zh-CN/llms.txt` | 按文档菜单分组列出所有中文 Markdown 页面链接 |
+| 英文索引 | `https://varletjs.org/llms/en-US/llms.txt` | 按文档菜单分组列出所有英文 Markdown 页面链接 |
+| 全量合集（英文） | `https://varletjs.org/llms/llms-full.txt` | 与 `/llms/en-US/llms-full.txt` 内容一致 |
+| 中文全量合集 | `https://varletjs.org/llms/zh-CN/llms-full.txt` | 按索引顺序拼接全部中文文档页面 |
+| 英文全量合集 | `https://varletjs.org/llms/en-US/llms-full.txt` | 按索引顺序拼接全部英文文档页面 |
+| 单页 Markdown | `https://varletjs.org/llms/zh-CN/<doc>.md` / `/llms/en-US/<doc>.md` | 对应文档页的 Markdown 原文，例如 `https://varletjs.org/llms/zh-CN/button.md` |
 
 ### 在 AI 对话工具中使用
 
@@ -22,8 +22,8 @@ Varlet 遵循 [llms.txt](https://llmstxt.org) 规范提供面向大语言模型�
 
 ```text
 // playground-ignore
-请先阅读 https://varletjs.org/zh-CN/llms.txt 了解 Varlet 文档目录，
-再按需读取对应组件的 Markdown 页面（例如 https://varletjs.org/zh-CN/button.md），
+请先阅读 https://varletjs.org/llms/zh-CN/llms.txt 了解 Varlet 文档目录，
+再按需读取对应组件的 Markdown 页面（例如 https://varletjs.org/llms/zh-CN/button.md），
 帮我编写组件代码。
 ```
 
@@ -31,7 +31,7 @@ Varlet 遵循 [llms.txt](https://llmstxt.org) 规范提供面向大语言模型�
 
 #### Cursor
 
-可将 `https://varletjs.org/zh-CN/llms.txt` 或 `https://varletjs.org/llms.txt` 作为文档源添加，方便在对话中引用 Varlet 文档。
+可将 `https://varletjs.org/llms/zh-CN/llms.txt` 或 `https://varletjs.org/llms.txt` 作为文档源添加，方便在对话中引用 Varlet 文档。
 
 #### 项目规则文件
 
@@ -40,7 +40,7 @@ Varlet 遵循 [llms.txt](https://llmstxt.org) 规范提供面向大语言模型�
 ```markdown
 // playground-ignore
 使用 Varlet UI 时，请通过以下地址查阅最新文档：
-- 文档索引：https://varletjs.org/zh-CN/llms.txt
-- 单页文档：https://varletjs.org/zh-CN/<component>.md
-- 全量文档：https://varletjs.org/zh-CN/llms-full.txt
+- 文档索引：https://varletjs.org/llms/zh-CN/llms.txt
+- 单页文档：https://varletjs.org/llms/zh-CN/<component>.md
+- 全量文档：https://varletjs.org/llms/zh-CN/llms-full.txt
 ```

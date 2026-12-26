@@ -26,6 +26,7 @@ interface LlmsMenuGroup {
   items: LlmsMenuItem[]
 }
 
+const LLMS_DIR_NAME = 'llms'
 const FENCE_OPEN_RE = /^\s*(`{3,}|~{3,})/
 const HEADING_RE = /^(#{1,6})\s+(.+?)\s*$/
 const TRAILING_HASHES_RE = /\s+#+\s*$/
@@ -164,7 +165,7 @@ export function rewriteLinks(content: string, baseUrl: string, availablePages: S
 
   const replacer = (_match: string, lang: string, doc: string, anchor?: string) => {
     if (availablePages.has(`${lang}/${doc}`)) {
-      return `${normalizedBaseUrl}/${lang}/${doc}.md`
+      return `${normalizedBaseUrl}/${LLMS_DIR_NAME}/${lang}/${doc}.md`
     }
 
     return `${normalizedBaseUrl}/#/${lang}/${doc}${anchor ?? ''}`
@@ -321,34 +322,60 @@ export function extractDescription(content: string, lang: string): string | unde
   return cleaned || undefined
 }
 
-function getManagedStaleFiles(managedLangs: string[]): string[] {
+function collectFilesRecursively(dir: string): string[] {
+  const files: string[] = []
+
+  for (const entry of readdirSync(dir)) {
+    const fullPath = resolve(dir, entry)
+    if (statSync(fullPath).isDirectory()) {
+      files.push(...collectFilesRecursively(fullPath))
+    } else {
+      files.push(fullPath)
+    }
+  }
+
+  return files
+}
+
+function pruneEmptyDirs(dir: string): boolean {
+  if (!pathExistsSync(dir) || !statSync(dir).isDirectory()) {
+    return true
+  }
+
+  for (const entry of readdirSync(dir)) {
+    const fullPath = resolve(dir, entry)
+    if (statSync(fullPath).isDirectory()) {
+      pruneEmptyDirs(fullPath)
+    }
+  }
+
+  if (readdirSync(dir).length === 0) {
+    removeSync(dir)
+    return true
+  }
+
+  return false
+}
+
+function cleanupStaleFiles(llmsDir: string, outputs: Map<string, string>) {
   const staleCandidates: string[] = []
 
-  for (const lang of managedLangs) {
-    const langDir = resolve(SITE_PUBLIC_PATH, lang)
-    if (!pathExistsSync(langDir) || !statSync(langDir).isDirectory()) {
-      continue
-    }
+  if (pathExistsSync(llmsDir) && statSync(llmsDir).isDirectory()) {
+    staleCandidates.push(...collectFilesRecursively(llmsDir))
+  }
 
-    for (const entry of readdirSync(langDir)) {
-      const fullPath = resolve(langDir, entry)
-      if (statSync(fullPath).isDirectory()) {
-        continue
-      }
-      if (entry.endsWith('.md') || entry === 'llms.txt' || entry === 'llms-full.txt') {
-        staleCandidates.push(fullPath)
-      }
+  const rootIndexPath = resolve(SITE_PUBLIC_PATH, 'llms.txt')
+  if (pathExistsSync(rootIndexPath) && !statSync(rootIndexPath).isDirectory()) {
+    staleCandidates.push(rootIndexPath)
+  }
+
+  for (const candidate of staleCandidates) {
+    if (!outputs.has(slash(candidate))) {
+      removeSync(candidate)
     }
   }
 
-  for (const rootFile of ['llms.txt', 'llms-full.txt']) {
-    const fullPath = resolve(SITE_PUBLIC_PATH, rootFile)
-    if (pathExistsSync(fullPath) && !statSync(fullPath).isDirectory()) {
-      staleCandidates.push(fullPath)
-    }
-  }
-
-  return staleCandidates
+  pruneEmptyDirs(llmsDir)
 }
 
 export async function compileLlms(draftMode: boolean) {
@@ -408,10 +435,11 @@ export async function compileLlms(draftMode: boolean) {
     content: rewriteLinks(stripPlaygroundIgnore(page.rawContent), baseUrl, availablePages, langs),
   }))
 
+  const llmsDir = resolve(SITE_PUBLIC_PATH, LLMS_DIR_NAME)
   const outputs = new Map<string, string>()
 
   for (const page of pages) {
-    const outputPath = slash(resolve(SITE_PUBLIC_PATH, page.lang, `${page.doc}.md`))
+    const outputPath = slash(resolve(llmsDir, page.lang, `${page.doc}.md`))
     outputs.set(outputPath, page.content)
   }
 
@@ -476,10 +504,10 @@ export async function compileLlms(draftMode: boolean) {
     }
 
     if (lang === 'zh-CN') {
-      const otherLangNote = langs.includes('en-US') ? `English: ${baseUrl}/en-US/llms.txt` : ''
+      const otherLangNote = langs.includes('en-US') ? `English: ${baseUrl}/${LLMS_DIR_NAME}/en-US/llms.txt` : ''
       sections.push(`下列链接均为文档页面的 Markdown 版本。${otherLangNote}`)
     } else {
-      const otherLangNote = langs.includes('zh-CN') ? ` 中文: ${baseUrl}/zh-CN/llms.txt` : ''
+      const otherLangNote = langs.includes('zh-CN') ? ` 中文: ${baseUrl}/${LLMS_DIR_NAME}/zh-CN/llms.txt` : ''
       sections.push(`Each link below is the Markdown version of a documentation page.${otherLangNote}`)
     }
 
@@ -487,7 +515,7 @@ export async function compileLlms(draftMode: boolean) {
       const lines = group.items.map(({ page, title }) => {
         const configuredDescription = config.llms?.descriptions?.[page.doc]?.[lang as 'zh-CN' | 'en-US']?.trim()
         const description = configuredDescription || extractDescription(page.rawContent, lang)
-        const url = `${baseUrl}/${lang}/${page.doc}.md`
+        const url = `${baseUrl}/${LLMS_DIR_NAME}/${lang}/${page.doc}.md`
         return description ? `- [${title}](${url}): ${description}` : `- [${title}](${url})`
       })
 
@@ -496,32 +524,34 @@ export async function compileLlms(draftMode: boolean) {
 
     if (includeFull) {
       const fullTitle = lang === 'zh-CN' ? '所有页面合集' : 'All pages'
-      sections.push(`## Optional\n\n- [${fullTitle}](${baseUrl}/${lang}/llms-full.txt)`)
+      sections.push(`## Optional\n\n- [${fullTitle}](${baseUrl}/${LLMS_DIR_NAME}/${lang}/llms-full.txt)`)
     }
 
-    const indexPath = slash(resolve(SITE_PUBLIC_PATH, lang, 'llms.txt'))
+    const indexPath = slash(resolve(llmsDir, lang, 'llms.txt'))
     outputs.set(indexPath, `${sections.join('\n\n')}\n`)
 
     if (includeFull) {
       const orderedPages = nonEmptyGroups.flatMap((group) => group.items.map((item) => item.page))
-      const fullPath = slash(resolve(SITE_PUBLIC_PATH, lang, 'llms-full.txt'))
+      const fullPath = slash(resolve(llmsDir, lang, 'llms-full.txt'))
       outputs.set(
         fullPath,
-        orderedPages.map((page) => `Source: ${baseUrl}/${lang}/${page.doc}.md\n\n${page.content}`).join('\n\n---\n\n'),
+        orderedPages
+          .map((page) => `Source: ${baseUrl}/${LLMS_DIR_NAME}/${lang}/${page.doc}.md\n\n${page.content}`)
+          .join('\n\n---\n\n'),
       )
     }
   }
 
   if (rootLang) {
-    const rootIndexContent = outputs.get(slash(resolve(SITE_PUBLIC_PATH, rootLang, 'llms.txt')))
+    const rootIndexContent = outputs.get(slash(resolve(llmsDir, rootLang, 'llms.txt')))
     if (rootIndexContent !== undefined) {
       outputs.set(slash(resolve(SITE_PUBLIC_PATH, 'llms.txt')), rootIndexContent)
     }
 
     if (includeFull) {
-      const rootFullContent = outputs.get(slash(resolve(SITE_PUBLIC_PATH, rootLang, 'llms-full.txt')))
+      const rootFullContent = outputs.get(slash(resolve(llmsDir, rootLang, 'llms-full.txt')))
       if (rootFullContent !== undefined) {
-        outputs.set(slash(resolve(SITE_PUBLIC_PATH, 'llms-full.txt')), rootFullContent)
+        outputs.set(slash(resolve(llmsDir, 'llms-full.txt')), rootFullContent)
       }
     }
   }
@@ -530,10 +560,5 @@ export async function compileLlms(draftMode: boolean) {
     outputFileSyncOnChange(outputPath, content)
   }
 
-  const managedLangs = Array.from(new Set(['zh-CN', 'en-US', ...langs]))
-  for (const candidate of getManagedStaleFiles(managedLangs)) {
-    if (!outputs.has(slash(candidate))) {
-      removeSync(candidate)
-    }
-  }
+  cleanupStaleFiles(llmsDir, outputs)
 }

@@ -107,7 +107,7 @@ varlet-cli gen
 
 #### LLMs
 
-开启 `llms.enable` 后，`varlet-cli dev` 与 `varlet-cli build` 会在 Vite 启动/构建前生成 `public/llms.txt`、`public/<lang>/llms.txt`、每页 `public/<lang>/<doc>.md` 以及（除非 `full: false`）`llms-full.txt` 文件。
+开启 `llms.enable` 后，`varlet-cli dev` 与 `varlet-cli build` 会在 Vite 启动/构建前生成 `public/llms.txt`、`public/llms/<lang>/llms.txt`、每页 `public/llms/<lang>/<doc>.md` 以及（除非 `full: false`）`public/llms/llms-full.txt` / `public/llms/<lang>/llms-full.txt`。
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ varlet-cli gen
 | `full` | 是否生成 `llms-full.txt` | _boolean_ | `true` |
 | `descriptions` | 覆盖单页的一句话描述：`descriptions[doc][lang]` | _Record<string, Partial<Record<'zh-CN' \| 'en-US', string>>>_ | `-` |
 
-> 注意：`public/zh-CN`、`public/en-US` 下的 `*.md`、`llms.txt`、`llms-full.txt` 以及 `public/llms.txt`、`public/llms-full.txt` 均归生成器管理，手工放置的同名文件会在生成时被清理。若后续关闭 `llms.enable`，生成器不会删除此前已产生的文件，如需停止发布请手动删除这些文件。
+> 注意：`public/llms/` 目录与 `public/llms.txt` 归生成器管理，生成时会清理 `public/llms/` 内的过期文件，不会影响 `public/` 下的其他目录和静态资源。若后续关闭 `llms.enable`，生成器不会删除此前已产生的文件，如需停止发布请手动删除这些文件。
 
 ### 自定义页面
 

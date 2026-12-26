@@ -69,21 +69,21 @@ describe('compileLlms helpers', () => {
 
     expect(output.includes('\r\n')).toBe(true)
     expect(lines[0]).toBe(
-      'See [Style](https://varletjs.org/zh-CN/style-provider.md) and [Btn](https://varletjs.org/zh-CN/button.md).',
+      'See [Style](https://varletjs.org/llms/zh-CN/style-provider.md) and [Btn](https://varletjs.org/llms/zh-CN/button.md).',
     )
     expect(lines[1]).toBe(
-      'Also [Root](https://varletjs.org/zh-CN/button.md) and [Abs](https://varletjs.org/en-US/button.md).',
+      'Also [Root](https://varletjs.org/llms/zh-CN/button.md) and [Abs](https://varletjs.org/llms/en-US/button.md).',
     )
     expect(lines[2]).toBe('Inline code `[Code](#/zh-CN/button)` and `` `[Double](#/zh-CN/button)` `` stay untouched.')
     expect(lines[3]).toBe(
-      'Link with inline code [`StyleProvider` 组件](https://varletjs.org/zh-CN/style-provider.md) is rewritten.',
+      'Link with inline code [`StyleProvider` 组件](https://varletjs.org/llms/zh-CN/style-provider.md) is rewritten.',
     )
     expect(lines[4]).toBe('Non-doc route [Index](https://varletjs.org/#/zh-CN/index#hero) becomes absolute.')
     expect(lines[5]).toBe('External domain [Ext](https://example.com/#/zh-CN/button) stays untouched.')
     expect(lines[7]).toBe('<var-link href="https://varletjs.org/#/zh-CN/button">code</var-link>')
     expect(lines[8]).toBe('<a href="#/zh-CN/style-provider">hash</a>')
     expect(lines[11]).toBe('[Tilde](#/zh-CN/button)')
-    expect(lines[13]).toBe('After fence [Button](https://varletjs.org/zh-CN/button.md).')
+    expect(lines[13]).toBe('After fence [Button](https://varletjs.org/llms/zh-CN/button.md).')
     expect(lines[14]).toBe(
       'Prefix subpaths [Sub](#/zh-CN/tabs/x), [RootSub](/#/zh-CN/tabs/x), [AbsSub](https://varletjs.org/#/zh-CN/tabs/x) stay untouched.',
     )
@@ -210,15 +210,15 @@ describe('compileLlms integration', () => {
     writeConfig({ name: 'TestUI', llms: { enable: false, baseUrl: 'https://example.com' } })
     writeProjectFile('src/button/docs/zh-CN.md', '# 按钮\n')
     writeProjectFile('public/llms.txt', 'keep-root')
-    writeProjectFile('public/zh-CN/old.md', 'keep-old')
+    writeProjectFile('public/llms/zh-CN/old.md', 'keep-old')
     writeProjectFile('public/logo.svg', '<svg />')
 
     await runCompileLlms(false)
 
     expect(readProjectFile('public/llms.txt')).toBe('keep-root')
-    expect(readProjectFile('public/zh-CN/old.md')).toBe('keep-old')
+    expect(readProjectFile('public/llms/zh-CN/old.md')).toBe('keep-old')
     expect(readProjectFile('public/logo.svg')).toBe('<svg />')
-    expect(projectFileExists('public/zh-CN/button.md')).toBe(false)
+    expect(projectFileExists('public/llms/zh-CN/button.md')).toBe(false)
   })
 
   test('A2/R2: throws when llms.enable is true and baseUrl is missing or empty', async () => {
@@ -282,70 +282,76 @@ describe('compileLlms integration', () => {
 
     // A3: exact file count per lang (4 pages)
     for (const lang of ['zh-CN', 'en-US']) {
-      const mdFiles = readdirSync(join(tempDir, 'public', lang))
+      const mdFiles = readdirSync(join(tempDir, 'public/llms', lang))
         .filter((file) => file.endsWith('.md'))
         .sort()
       expect(mdFiles).toEqual(['alpha.md', 'button.md', 'quickstart.md', 'zebra.md'])
     }
-    expect(readProjectFile('public/zh-CN/button.md')).toContain('默认按钮描述。')
-    expect(readProjectFile('public/zh-CN/button.md')).not.toMatch(/^Source: /)
-    expect(readProjectFile('public/zh-CN/button.md')).toContain('https://example.com/#/zh-CN/index#top')
-    expect(readProjectFile('public/zh-CN/quickstart.md')).toContain('https://example.com/zh-CN/button.md')
-    expect(readProjectFile('public/zh-CN/quickstart.md')).not.toContain('# playground-ignore')
+    expect(readProjectFile('public/llms/zh-CN/button.md')).toContain('默认按钮描述。')
+    expect(readProjectFile('public/llms/zh-CN/button.md')).not.toMatch(/^Source: /)
+    expect(readProjectFile('public/llms/zh-CN/button.md')).toContain('https://example.com/#/zh-CN/index#top')
+    expect(readProjectFile('public/llms/zh-CN/quickstart.md')).toContain('https://example.com/llms/zh-CN/button.md')
+    expect(readProjectFile('public/llms/zh-CN/quickstart.md')).not.toContain('# playground-ignore')
 
-    // A6: root matches en-US byte-for-byte
+    // A6: root index and llms/llms-full.txt match en-US byte-for-byte
     const rootIndex = readFileSync(join(tempDir, 'public/llms.txt'))
-    const enIndex = readFileSync(join(tempDir, 'public/en-US/llms.txt'))
+    const enIndex = readFileSync(join(tempDir, 'public/llms/en-US/llms.txt'))
     expect(rootIndex.equals(enIndex)).toBe(true)
 
-    const rootFull = readFileSync(join(tempDir, 'public/llms-full.txt'))
-    const enFull = readFileSync(join(tempDir, 'public/en-US/llms-full.txt'))
+    const rootFull = readFileSync(join(tempDir, 'public/llms/llms-full.txt'))
+    const enFull = readFileSync(join(tempDir, 'public/llms/en-US/llms-full.txt'))
     expect(rootFull.equals(enFull)).toBe(true)
+    expect(projectFileExists('public/llms-full.txt')).toBe(false)
 
     // A5: verify structure, ordering, descriptions, and link validity
-    const zhIndexText = readProjectFile('public/zh-CN/llms.txt')
+    const zhIndexText = readProjectFile('public/llms/zh-CN/llms.txt')
     expect(zhIndexText).toContain('# TestUI\n\n> 中文首页简介。')
-    expect(zhIndexText).toContain('下列链接均为文档页面的 Markdown 版本。English: https://example.com/en-US/llms.txt')
+    expect(zhIndexText).toContain(
+      '下列链接均为文档页面的 Markdown 版本。English: https://example.com/llms/en-US/llms.txt',
+    )
     expect(zhIndexText).not.toContain('空分组')
     expect(zhIndexText).not.toContain('缺失页')
-    expect(zhIndexText).toContain('- [Button 按钮](https://example.com/zh-CN/button.md): 自定义按钮描述。')
+    expect(zhIndexText).toContain('- [Button 按钮](https://example.com/llms/zh-CN/button.md): 自定义按钮描述。')
     expect(zhIndexText).toContain(
-      '## 其他\n\n- [alpha](https://example.com/zh-CN/alpha.md)\n- [斑马](https://example.com/zh-CN/zebra.md)',
+      '## 其他\n\n- [alpha](https://example.com/llms/zh-CN/alpha.md)\n- [斑马](https://example.com/llms/zh-CN/zebra.md)',
     )
-    expect(zhIndexText).toContain('## Optional\n\n- [所有页面合集](https://example.com/zh-CN/llms-full.txt)')
+    expect(zhIndexText).toContain('## Optional\n\n- [所有页面合集](https://example.com/llms/zh-CN/llms-full.txt)')
 
-    const enIndexText = readProjectFile('public/en-US/llms.txt')
+    const enIndexText = readProjectFile('public/llms/en-US/llms.txt')
     expect(enIndexText).toContain('# TestUI\n\n> SEO summary fallback.')
     expect(enIndexText).toContain(
-      'Each link below is the Markdown version of a documentation page. 中文: https://example.com/zh-CN/llms.txt',
+      'Each link below is the Markdown version of a documentation page. 中文: https://example.com/llms/zh-CN/llms.txt',
     )
     expect(enIndexText).toContain(
-      '## Other\n\n- [Alpha](https://example.com/en-US/alpha.md)\n- [zebra](https://example.com/en-US/zebra.md)',
+      '## Other\n\n- [Alpha](https://example.com/llms/en-US/alpha.md)\n- [zebra](https://example.com/llms/en-US/zebra.md)',
     )
-    expect(enIndexText).toContain('## Optional\n\n- [All pages](https://example.com/en-US/llms-full.txt)')
+    expect(enIndexText).toContain('## Optional\n\n- [All pages](https://example.com/llms/en-US/llms-full.txt)')
 
     for (const indexText of [zhIndexText, enIndexText]) {
       const urls = [...indexText.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1])
       expect(urls.length).toBeGreaterThan(0)
       for (const url of urls) {
-        expect(url.startsWith('https://example.com/')).toBe(true)
+        expect(url.startsWith('https://example.com/llms/')).toBe(true)
         const rel = url.slice('https://example.com/'.length)
         expect(projectFileExists(join('public', rel))).toBe(true)
       }
     }
 
     // Verify llms-full.txt order matches index order with Source headers and separator
-    const zhFullText = readProjectFile('public/zh-CN/llms-full.txt')
+    const zhFullText = readProjectFile('public/llms/zh-CN/llms-full.txt')
     expect(zhFullText).toBe(
       ['quickstart', 'button', 'alpha', 'zebra']
-        .map((doc) => `Source: https://example.com/zh-CN/${doc}.md\n\n${readProjectFile(`public/zh-CN/${doc}.md`)}`)
+        .map(
+          (doc) =>
+            `Source: https://example.com/llms/zh-CN/${doc}.md\n\n${readProjectFile(`public/llms/zh-CN/${doc}.md`)}`,
+        )
         .join('\n\n---\n\n'),
     )
 
     // Draft mode prefers *.draft.md
     await runCompileLlms(true)
-    expect(readProjectFile('public/zh-CN/button.md')).toContain('# 按钮草稿')
-    expect(readProjectFile('public/zh-CN/llms.txt')).toContain('自定义按钮描述。')
+    expect(readProjectFile('public/llms/zh-CN/button.md')).toContain('# 按钮草稿')
+    expect(readProjectFile('public/llms/zh-CN/llms.txt')).toContain('自定义按钮描述。')
   })
 
   test('R5/R6: falls back to single language root and respects full: false', async () => {
@@ -369,11 +375,11 @@ describe('compileLlms integration', () => {
     writeProjectFile('docs/guide.zh-CN.md', '# 指南\n')
 
     await runCompileLlms(false)
-    expect(readProjectFile('public/llms.txt')).toBe(readProjectFile('public/zh-CN/llms.txt'))
+    expect(readProjectFile('public/llms.txt')).toBe(readProjectFile('public/llms/zh-CN/llms.txt'))
     expect(readProjectFile('public/llms.txt')).not.toContain('English:')
     expect(readProjectFile('public/llms.txt')).not.toContain('> ')
-    expect(projectFileExists('public/llms-full.txt')).toBe(true)
-    expect(projectFileExists('public/zh-CN/llms-full.txt')).toBe(true)
+    expect(projectFileExists('public/llms/llms-full.txt')).toBe(true)
+    expect(projectFileExists('public/llms/zh-CN/llms-full.txt')).toBe(true)
 
     writeConfig(
       {
@@ -388,9 +394,9 @@ describe('compileLlms integration', () => {
       true,
     )
     await runCompileLlms(false)
-    expect(readProjectFile('public/zh-CN/llms.txt')).not.toContain('## Optional')
-    expect(projectFileExists('public/llms-full.txt')).toBe(false)
-    expect(projectFileExists('public/zh-CN/llms-full.txt')).toBe(false)
+    expect(readProjectFile('public/llms/zh-CN/llms.txt')).not.toContain('## Optional')
+    expect(projectFileExists('public/llms/llms-full.txt')).toBe(false)
+    expect(projectFileExists('public/llms/zh-CN/llms-full.txt')).toBe(false)
   })
 
   test('A7/A8/R11/R12: cleans stale generated files without touching unrelated assets and preserves unchanged mtimes', async () => {
@@ -406,17 +412,18 @@ describe('compileLlms integration', () => {
     writeProjectFile('src/card/docs/zh-CN.md', '# 卡片\n')
     writeProjectFile('public/logo.svg', '<svg />')
     writeProjectFile('public/icons/a.png', 'png')
-    writeProjectFile('public/zh-CN/custom.png', 'keep')
+    writeProjectFile('public/zh-CN/manual.md', 'manual zh')
+    writeProjectFile('public/en-US/manual.md', 'manual en')
 
     await runCompileLlms(false)
 
     // Initially root uses en-US
-    expect(readProjectFile('public/llms.txt')).toBe(readProjectFile('public/en-US/llms.txt'))
-    expect(readProjectFile('public/llms-full.txt')).toBe(readProjectFile('public/en-US/llms-full.txt'))
+    expect(readProjectFile('public/llms.txt')).toBe(readProjectFile('public/llms/en-US/llms.txt'))
+    expect(readProjectFile('public/llms/llms-full.txt')).toBe(readProjectFile('public/llms/en-US/llms-full.txt'))
 
     // A8: unchanged rerun keeps mtime intact
-    const buttonOut = join(tempDir, 'public/zh-CN/button.md')
-    const indexOut = join(tempDir, 'public/zh-CN/llms.txt')
+    const buttonOut = join(tempDir, 'public/llms/zh-CN/button.md')
+    const indexOut = join(tempDir, 'public/llms/zh-CN/llms.txt')
     const past = new Date(Date.now() - 60_000)
     utimesSync(buttonOut, past, past)
     utimesSync(indexOut, past, past)
@@ -431,33 +438,32 @@ describe('compileLlms integration', () => {
     removeSync(join(tempDir, 'src/card/docs/zh-CN.md'))
     await runCompileLlms(false)
 
-    expect(projectFileExists('public/zh-CN/card.md')).toBe(false)
-    expect(projectFileExists('public/zh-CN/button.md')).toBe(true)
-    expect(readProjectFile('public/zh-CN/llms.txt')).not.toContain('card.md')
-    expect(readProjectFile('public/zh-CN/llms-full.txt')).not.toContain('# 卡片')
+    expect(projectFileExists('public/llms/zh-CN/card.md')).toBe(false)
+    expect(projectFileExists('public/llms/zh-CN/button.md')).toBe(true)
+    expect(readProjectFile('public/llms/zh-CN/llms.txt')).not.toContain('card.md')
+    expect(readProjectFile('public/llms/zh-CN/llms-full.txt')).not.toContain('# 卡片')
+    expect(readProjectFile('public/zh-CN/manual.md')).toBe('manual zh')
+    expect(readProjectFile('public/en-US/manual.md')).toBe('manual en')
 
-    // A7: deleting all en-US docs cleans en-US outputs and switches root to zh-CN
+    // A7: deleting all en-US docs cleans en-US dir/outputs and switches root to zh-CN
     removeSync(join(tempDir, 'src/button/docs/en-US.md'))
     await runCompileLlms(false)
 
-    expect(projectFileExists('public/en-US/button.md')).toBe(false)
-    expect(projectFileExists('public/en-US/llms.txt')).toBe(false)
-    expect(projectFileExists('public/en-US/llms-full.txt')).toBe(false)
-    expect(readProjectFile('public/zh-CN/llms.txt')).not.toContain('English:')
-    expect(readProjectFile('public/llms.txt')).toBe(readProjectFile('public/zh-CN/llms.txt'))
-    expect(readProjectFile('public/llms-full.txt')).toBe(readProjectFile('public/zh-CN/llms-full.txt'))
+    expect(projectFileExists('public/llms/en-US')).toBe(false)
+    expect(readProjectFile('public/llms/zh-CN/llms.txt')).not.toContain('English:')
+    expect(readProjectFile('public/llms.txt')).toBe(readProjectFile('public/llms/zh-CN/llms.txt'))
+    expect(readProjectFile('public/llms/llms-full.txt')).toBe(readProjectFile('public/llms/zh-CN/llms-full.txt'))
+    expect(readProjectFile('public/en-US/manual.md')).toBe('manual en')
 
-    // A7: deleting all remaining docs cleans root llms files while preserving unrelated assets
+    // A7: deleting all remaining docs cleans public/llms.txt and public/llms while preserving unrelated assets
     removeSync(join(tempDir, 'src/button/docs/zh-CN.md'))
     await runCompileLlms(false)
 
-    expect(projectFileExists('public/zh-CN/button.md')).toBe(false)
-    expect(projectFileExists('public/zh-CN/llms.txt')).toBe(false)
-    expect(projectFileExists('public/zh-CN/llms-full.txt')).toBe(false)
+    expect(projectFileExists('public/llms')).toBe(false)
     expect(projectFileExists('public/llms.txt')).toBe(false)
-    expect(projectFileExists('public/llms-full.txt')).toBe(false)
     expect(projectFileExists('public/logo.svg')).toBe(true)
     expect(projectFileExists('public/icons/a.png')).toBe(true)
-    expect(projectFileExists('public/zh-CN/custom.png')).toBe(true)
+    expect(readProjectFile('public/zh-CN/manual.md')).toBe('manual zh')
+    expect(readProjectFile('public/en-US/manual.md')).toBe('manual en')
   })
 })

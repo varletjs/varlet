@@ -8,13 +8,13 @@ Varlet provides plain-text and Markdown documentation following the [llms.txt](h
 
 | File | URL | Description |
 | --- | --- | --- |
-| Root index (English) | `https://varletjs.org/llms.txt` | Identical to `/en-US/llms.txt` |
-| English index | `https://varletjs.org/en-US/llms.txt` | All English Markdown documentation links grouped by menu |
-| Chinese index | `https://varletjs.org/zh-CN/llms.txt` | All Chinese Markdown documentation links grouped by menu |
-| Root full bundle (English) | `https://varletjs.org/llms-full.txt` | Identical to `/en-US/llms-full.txt` |
-| English full bundle | `https://varletjs.org/en-US/llms-full.txt` | All English documentation pages concatenated in index order |
-| Chinese full bundle | `https://varletjs.org/zh-CN/llms-full.txt` | All Chinese documentation pages concatenated in index order |
-| Single page Markdown | `https://varletjs.org/en-US/<doc>.md` / `/zh-CN/<doc>.md` | Raw Markdown of a documentation page, e.g. `https://varletjs.org/en-US/button.md` |
+| Root index (English) | `https://varletjs.org/llms.txt` | Identical to `/llms/en-US/llms.txt` |
+| English index | `https://varletjs.org/llms/en-US/llms.txt` | All English Markdown documentation links grouped by menu |
+| Chinese index | `https://varletjs.org/llms/zh-CN/llms.txt` | All Chinese Markdown documentation links grouped by menu |
+| Root full bundle (English) | `https://varletjs.org/llms/llms-full.txt` | Identical to `/llms/en-US/llms-full.txt` |
+| English full bundle | `https://varletjs.org/llms/en-US/llms-full.txt` | All English documentation pages concatenated in index order |
+| Chinese full bundle | `https://varletjs.org/llms/zh-CN/llms-full.txt` | All Chinese documentation pages concatenated in index order |
+| Single page Markdown | `https://varletjs.org/llms/en-US/<doc>.md` / `/llms/zh-CN/<doc>.md` | Raw Markdown of a documentation page, e.g. `https://varletjs.org/llms/en-US/button.md` |
 
 ### Using with AI Chat Tools
 
@@ -23,7 +23,7 @@ In tools that support URL fetching or document uploads (such as ChatGPT, Claude,
 ```text
 // playground-ignore
 Read https://varletjs.org/llms.txt to inspect the Varlet documentation index,
-then fetch the relevant component Markdown pages (e.g. https://varletjs.org/en-US/button.md)
+then fetch the relevant component Markdown pages (e.g. https://varletjs.org/llms/en-US/button.md)
 before generating component code.
 ```
 
@@ -31,7 +31,7 @@ before generating component code.
 
 #### Cursor
 
-You can add `https://varletjs.org/llms.txt` (or `https://varletjs.org/zh-CN/llms.txt`) as a documentation source to reference Varlet documentation inside chat.
+You can add `https://varletjs.org/llms.txt` (or `https://varletjs.org/llms/zh-CN/llms.txt`) as a documentation source to reference Varlet documentation inside chat.
 
 #### Project Rules
 
@@ -41,6 +41,6 @@ You can also list the documentation URLs in `AGENTS.md`, `CLAUDE.md`, or `.curso
 // playground-ignore
 When working with Varlet UI, consult the official Markdown docs:
 - Index: https://varletjs.org/llms.txt
-- Single page: https://varletjs.org/en-US/<component>.md
-- Full bundle: https://varletjs.org/llms-full.txt
+- Single page: https://varletjs.org/llms/en-US/<component>.md
+- Full bundle: https://varletjs.org/llms/llms-full.txt
 ```

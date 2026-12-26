@@ -107,7 +107,7 @@ Also refer to `@varlet/ui` [varlet.config.mjs](https://github.com/varletjs/varle
 
 #### LLMs
 
-When `llms.enable` is `true`, `varlet-cli dev` and `varlet-cli build` generate `public/llms.txt`, `public/<lang>/llms.txt`, per-page `public/<lang>/<doc>.md`, and (unless `full: false`) `llms-full.txt` files before Vite starts.
+When `llms.enable` is `true`, `varlet-cli dev` and `varlet-cli build` generate `public/llms.txt`, `public/llms/<lang>/llms.txt`, per-page `public/llms/<lang>/<doc>.md`, and (unless `full: false`) `public/llms/llms-full.txt` / `public/llms/<lang>/llms-full.txt` before Vite starts.
 
 | Parameter | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ When `llms.enable` is `true`, `varlet-cli dev` and `varlet-cli build` generate `
 | `full` | Whether to generate `llms-full.txt` | _boolean_ | `true` |
 | `descriptions` | Override one-sentence descriptions per page: `descriptions[doc][lang]` | _Record<string, Partial<Record<'zh-CN' \| 'en-US', string>>>_ | `-` |
 
-> Note: `*.md` and `llms*.txt` directly under `public/zh-CN`, `public/en-US`, and `public/llms.txt` / `public/llms-full.txt` are managed by the generator. Any manually placed files matching those names will be removed during generation. Disabling `llms.enable` afterwards will not delete previously generated files; remove them manually if you no longer want them deployed.
+> Note: `public/llms/` and `public/llms.txt` are managed by the generator. Any stale files inside `public/llms/` will be removed during generation, while other files and directories under `public/` are left untouched. Disabling `llms.enable` afterwards will not delete previously generated files; remove them manually if you no longer want them deployed.
 
 ### Custom pages
 
