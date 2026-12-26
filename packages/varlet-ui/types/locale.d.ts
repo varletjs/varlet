@@ -52,6 +52,8 @@ interface Locale {
   faIR: Message
   jaJP: Message
   arEG: Message
+  trTR: Message
+  azAZ: Message
   messages: Ref<Record<string, Partial<Message>>>
   currentMessage: Ref<Partial<Pack>>
   add(lang: string, message: Partial<Message>): void
