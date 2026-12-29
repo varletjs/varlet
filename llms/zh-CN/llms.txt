@@ -1,0 +1,147 @@
+# Varlet
+
+> Varlet UI 是一个基于 Vue3 开发的 Material Design 组件库，全面拥抱 Vue3 生态，支持移动端和桌面端，由 varletjs 组织维护。支持 Typescript、按需引入、暗黑模式、主题定制、国际化，并提供 VSCode 插件保障良好的开发体验。
+
+下列链接均为文档页面的 Markdown 版本。English: https://varletjs.org/llms/en-US/llms.txt
+
+## 开发指南
+
+- [基本介绍](https://varletjs.org/llms/zh-CN/home.md): Varlet 是一个 Vue3 组件库，基于 Material Design 2 和 3，支持移动端、桌面端，由 varletjs 组织维护。
+- [快速开始](https://varletjs.org/llms/zh-CN/quickstart.md): 这里为您介绍常见开发模式下接入组件库的最基本方式。
+- [按需引入](https://varletjs.org/llms/zh-CN/importOnDemand.md): 按需引入避免了组件的全量导入，可以有效的减少发布包的大小。
+- [浏览器适配](https://varletjs.org/llms/zh-CN/browserAdaptation.md): 组件库提供移动端和桌面端适配方案， 移动端使用 postcss-px-to-viewport 方案进行适配， 桌面端使用 @varlet/touch-emulator 方案进行适配。
+- [主题定制](https://varletjs.org/llms/zh-CN/themes.md): 组件库通过 css 变量 组织样式。
+- [国际化](https://varletjs.org/llms/zh-CN/locale.md): 组件库使用中文作为默认语言，支持多语言切换。
+- [服务端渲染](https://varletjs.org/llms/zh-CN/serverSideRendering.md): 这里为您介绍在 Nuxt 中引入 Varlet 的基本方式。
+- [Zod 验证](https://varletjs.org/llms/zh-CN/zodValidation.md): 我们在 3.5.0+ 支持了基于 Zod 的表单验证方式，Zod 是一个非常强大的数据验证工具，并且对 Typescript 十分友好。
+- [原子化 CSS 支持](https://varletjs.org/llms/zh-CN/atomicCssSupport.md): 我们提供了常见的 CSS 原子化框架预设，使访问组件库的基础样式变量更加容易，并且一致化了页面响应式断点。
+- [VSCode 插件](https://varletjs.org/llms/zh-CN/extension.md): 为了更优秀的开发体验，我们构建了一个 VSCode 插件。
+- [默认值定制](https://varletjs.org/llms/zh-CN/defaultsCustomization.md): 组件库提供对组件属性的默认值进行定制的能力。
+- [设计资源](https://varletjs.org/llms/zh-CN/designResources.md): 我们为设计师提供了设计资源，您可以在本页面选择所需的资源进行下载。
+- [组件库快速成型工具](https://varletjs.org/llms/zh-CN/cli.md): 开箱即用的 Vue3组件库 快速成型工具，提供了一系列命令和工具去解决组件库开发上的问题。
+- [从 2.x 迁移](https://varletjs.org/llms/zh-CN/migrationGuide.md): 本节主要介绍从 2.x 迁移至 3.x 的注意事项
+- [LLMs 文档](https://varletjs.org/llms/zh-CN/llms.md): Varlet 遵循 llms.txt 规范提供面向大语言模型和 AI 编程工具的纯文本与 Markdown 文档，方便 Agent 直接读取和检索组件用法。
+
+## 基础组件
+
+- [StyleProvider 样式定制](https://varletjs.org/llms/zh-CN/style-provider.md): 通过 StyleProvider 组件可以很容易的挂载样式变量，组件提供了 组件式调用 和 函数式调用 两种调用方式。
+- [Button 按钮](https://varletjs.org/llms/zh-CN/button.md): 按钮组件，用于触发操作。
+- [Fab 悬浮动作按钮](https://varletjs.org/llms/zh-CN/fab.md): 悬浮动作按钮组件，按下可显示一组动作按钮。
+- [Breadcrumbs 面包屑](https://varletjs.org/llms/zh-CN/breadcrumbs.md): 用于分级展示信息。
+- [Link 链接](https://varletjs.org/llms/zh-CN/link.md): 链接组件，用于页面跳转。
+- [Cell 单元格](https://varletjs.org/llms/zh-CN/cell.md): 单元格为列表中的单个展示项。
+- [Icon 图标](https://varletjs.org/llms/zh-CN/icon.md): 基于字体的图标库，也支持网络图片。
+- [Image 图片](https://varletjs.org/llms/zh-CN/image.md): 组件提供了更方便的尺寸，填充模式，圆角的设置方式，水波效果增强图片点击交互体验。
+- [Avatar 头像](https://varletjs.org/llms/zh-CN/avatar.md): 用作头像显示，支持图片、图标和字符。
+- [Loading 加载](https://varletjs.org/llms/zh-CN/loading.md): 加载组件，用于数据加载时执行动画。
+- [Chip 纸片](https://varletjs.org/llms/zh-CN/chip.md): 纸片组件，用于显示一些条目，并且支持关闭条目。
+- [Badge 徽标](https://varletjs.org/llms/zh-CN/badge.md): 出现在图标或文字上的红色圆点、数字或者文字，表示有新内容或者待处理的信息。
+- [Ellipsis 文本省略](https://varletjs.org/llms/zh-CN/ellipsis.md): 主要用于省略单行文字和多行文字。
+- [ShimmerText 流光文字](https://varletjs.org/llms/zh-CN/shimmer-text.md): 带有流光动画的文字，可用于表示内容正在生成或处理。
+- [Paper 纸张](https://varletjs.org/llms/zh-CN/paper.md): 一个易于使用海拔效果和水波效果的容器。
+- [Elevation 海拔效果](https://varletjs.org/llms/zh-CN/styles.md): 组件库提供了基于 Material 规范的阴影海拔效果，用来表现元素的立体感。
+
+## 展示组件
+
+- [Skeleton 骨架屏](https://varletjs.org/llms/zh-CN/skeleton.md): 显示一些带过渡效果的占位元素，优化加载过程。
+- [Collapse 折叠面板](https://varletjs.org/llms/zh-CN/collapse.md): 可以折叠和展开的内容区域。
+- [CollapseTransition 折叠动效](https://varletjs.org/llms/zh-CN/collapse-transition.md): 折叠和展开的过渡动画。
+- [Space 间隔](https://varletjs.org/llms/zh-CN/space.md): 组件库提供了 <var-space> 布局的组件，使您更有效率的进行 flex 布局。
+- [Layout 布局](https://varletjs.org/llms/zh-CN/row.md): 组件库提供了 <var-row/> 和 <var-col/> 两个辅助布局的组件，使您更有效率的进行布局。
+- [Sticky 粘性布局](https://varletjs.org/llms/zh-CN/sticky.md): 粘性布局默认使用监听容器滚动事件的 scroll 模式，如有需要可以切换成基于 css sticky 的模式来提升性能。
+- [Progress 进度条](https://varletjs.org/llms/zh-CN/progress.md): 展示操作的当前进度。
+- [List 无限滚动列表](https://varletjs.org/llms/zh-CN/list.md): 无限滚动加载列表、触底加载，支持手动检查位置并加载。
+- [Swipe 轮播](https://varletjs.org/llms/zh-CN/swipe.md): 显示可以在屏幕上滚动和滚动的项目集合。
+- [Steps 步骤条](https://varletjs.org/llms/zh-CN/steps.md): 引导用户按照流程完成任务的导航条。
+- [ImagePreview 图片预览](https://varletjs.org/llms/zh-CN/image-preview.md): 图片放大预览，支持双击倍数放大，支持函数调用和组件调用两种方式。
+- [Card 卡片](https://varletjs.org/llms/zh-CN/card.md): 展示有关单个主题的内容和操作。
+- [Result 结果](https://varletjs.org/llms/zh-CN/result.md): 用于向用户展示结果。
+- [Divider 分割线](https://varletjs.org/llms/zh-CN/divider.md): 用于分隔列表或布局的各个部分。
+- [Table 表格](https://varletjs.org/llms/zh-CN/table.md): 一个极简的表格，当你需要以表格的形式展示一些数据的时候，可能会用的上它。
+- [DataTable 数据表格](https://varletjs.org/llms/zh-CN/data-table.md): 数据驱动的表格。
+- [Pagination 分页](https://varletjs.org/llms/zh-CN/pagination.md): 当你需要处理大量数据的时候，可能需要用到它。
+- [Watermark 水印](https://varletjs.org/llms/zh-CN/watermark.md): 给页面的某个区域加上文字或者图片水印，可用于标识版权，防止信息盗用。
+- [Code 代码块](https://varletjs.org/llms/zh-CN/code.md): 代码块组件，用于代码着色
+
+## 导航组件
+
+- [Tabs 选项卡](https://varletjs.org/llms/zh-CN/tabs.md): 使用 Tabs、Tab 实现选项卡组的切换。
+- [IndexBar 索引栏](https://varletjs.org/llms/zh-CN/index-bar.md): 用于跳转到页面指定位置。
+- [AppBar 导航栏](https://varletjs.org/llms/zh-CN/app-bar.md): 为页面提供导航功能，常用于页面顶部。
+- [BottomNavigation 底部导航栏](https://varletjs.org/llms/zh-CN/bottom-navigation.md): 在页面底部显示导航和关键操作。
+- [RailNavigation 单轨导航](https://varletjs.org/llms/zh-CN/rail-navigation.md): 在页面侧边显示页面级导航入口。
+- [TreeMenu 树形菜单](https://varletjs.org/llms/zh-CN/tree-menu.md): 多级折叠菜单，常用作侧边导航栏。
+
+## 功能指令
+
+- [Ripple 水波指令](https://varletjs.org/llms/zh-CN/ripple.md): 元素点击时生成一个水波扩散的效果。
+- [Lazy 懒加载](https://varletjs.org/llms/zh-CN/lazy.md): 在图片可见时进行加载。
+- [Hover 悬停指令](https://varletjs.org/llms/zh-CN/hover.md): 指针悬停在绑定元素上时进行样式绑定，也可以通过函数获得当前悬停的状态，支持在桌面端或移动端中选择性启用。
+
+## 反馈组件
+
+- [Alert 警告信息](https://varletjs.org/llms/zh-CN/alert.md): 警告信息组件会向用户显示简短的消息，但不会中断他们的使用。
+- [Drag 拖拽](https://varletjs.org/llms/zh-CN/drag.md): 使元素可以自由拖拽。
+- [Snackbar 消息条](https://varletjs.org/llms/zh-CN/snackbar.md): 用于向用户显示快速消息。
+- [ActionSheet 动作面板](https://varletjs.org/llms/zh-CN/action-sheet.md): 弹出一个动作面板提供用户选择选项的能力。
+- [FloatingPanel 浮动面板](https://varletjs.org/llms/zh-CN/floating-panel.md): 浮动在页面底部的面板，常用于提供额外的功能或信息，用户可灵活上下滑动浏览内容。
+- [Dialog 对话框](https://varletjs.org/llms/zh-CN/dialog.md): 弹出一个对话框展示内容并处理用户交互。
+- [PullRefresh 下拉刷新](https://varletjs.org/llms/zh-CN/pull-refresh.md): 用于提供下拉刷新的交互操作。
+- [Overlay 遮罩层](https://varletjs.org/llms/zh-CN/overlay.md): 创建一个遮罩层，用于强调特定的页面元素。
+- [Popup 弹出层](https://varletjs.org/llms/zh-CN/popup.md): 创建一个可以从上、下、左、右、中心弹出的容器，用于展示信息。
+- [Menu 菜单](https://varletjs.org/llms/zh-CN/menu.md): 当元素点击时显示一个菜单，通过控制弹出位置和偏移量改变菜单的显示位置。
+- [MenuSelect 菜单选择器](https://varletjs.org/llms/zh-CN/menu-select.md): 具有选择器功能的菜单，部分功能的使用方式与 菜单 一致。
+- [Tooltip 提示](https://varletjs.org/llms/zh-CN/tooltip.md): 当元素点击或悬停时显示一个提示，通过控制弹出位置和偏移量改变提示的显示位置。
+- [BackTop 回到顶部](https://varletjs.org/llms/zh-CN/back-top.md): 返回页面顶部的操作按钮。
+- [LoadingBar 加载条](https://varletjs.org/llms/zh-CN/loading-bar.md): 页面顶部显示加载进度。
+- [CountTo 数字动画](https://varletjs.org/llms/zh-CN/count-to.md): 展示起始数值到目标数值的数字动画。
+- [Countdown 倒计时](https://varletjs.org/llms/zh-CN/countdown.md): 用于实时展示倒计时数值，支持毫秒精度。
+- [Picker 多列选择器](https://varletjs.org/llms/zh-CN/picker.md): 提供了函数和组件两种调用方式。
+- [DatePicker 日期选择器](https://varletjs.org/llms/zh-CN/date-picker.md): 用于选择日期、月份、年份或对应范围。
+- [TimePicker 时间选择器](https://varletjs.org/llms/zh-CN/time-picker.md): 用于选择时间。
+- [Signature 签名](https://varletjs.org/llms/zh-CN/signature.md): 基于 Canvas 的签名组件。
+
+## 表单组件
+
+- [Form 表单](https://varletjs.org/llms/zh-CN/form.md): 提供了对所有表单组件进行控制的能力。
+- [Input 输入框](https://varletjs.org/llms/zh-CN/input.md): 输入框的行为和基本原生一致，用户输入时始终获得一个符合 type 规则的字符串，可选择 standard 和 outlined 两种风格，默认为 standard。
+- [DateInput 日期输入框](https://varletjs.org/llms/zh-CN/date-input.md): 用于输入或选择日期。
+- [OtpInput 验证码输入框](https://varletjs.org/llms/zh-CN/otp-input.md): 用于输入短信验证码、邮箱验证码等多位短码，v-model 始终是完整字符串。
+- [AutoComplete 自动补全](https://varletjs.org/llms/zh-CN/auto-complete.md): 输入框自动完成功能。
+- [Select 选择框](https://varletjs.org/llms/zh-CN/select.md): 通过下拉菜单展示并选择内容。
+- [SegmentedButtons 分段按钮](https://varletjs.org/llms/zh-CN/segmented-buttons.md): 在一组按钮风格的备选项中进行单选或多选。
+- [Radio 单选框](https://varletjs.org/llms/zh-CN/radio-group.md): 在一组备选项中进行单选。
+- [Checkbox 复选框](https://varletjs.org/llms/zh-CN/checkbox-group.md): 在一组备选项中进行多选。
+- [Counter 计数器](https://varletjs.org/llms/zh-CN/counter.md): 用于在一定范围内输入或者调整数字。
+- [Switch 开关](https://varletjs.org/llms/zh-CN/switch.md): 开关选择器。
+- [Slider 滑块](https://varletjs.org/llms/zh-CN/slider.md): 用于在给定范围内取值。
+- [Rate 评分](https://varletjs.org/llms/zh-CN/rate.md): 用于对事物进行评级操作。
+- [Uploader 文件上传](https://varletjs.org/llms/zh-CN/uploader.md): 提供了文件读取、图片/视频预览能力。
+
+## 其他
+
+- [avatar-group](https://varletjs.org/llms/zh-CN/avatar-group.md)
+- [bottom-navigation-item](https://varletjs.org/llms/zh-CN/bottom-navigation-item.md)
+- [breadcrumb](https://varletjs.org/llms/zh-CN/breadcrumb.md)
+- [button-group](https://varletjs.org/llms/zh-CN/button-group.md)
+- [checkbox](https://varletjs.org/llms/zh-CN/checkbox.md)
+- [col](https://varletjs.org/llms/zh-CN/col.md)
+- [collapse-item](https://varletjs.org/llms/zh-CN/collapse-item.md)
+- [form-details](https://varletjs.org/llms/zh-CN/form-details.md)
+- [highlighter-provider](https://varletjs.org/llms/zh-CN/highlighter-provider.md)
+- [index-anchor](https://varletjs.org/llms/zh-CN/index-anchor.md)
+- [locale-provider](https://varletjs.org/llms/zh-CN/locale-provider.md)
+- [menu-option](https://varletjs.org/llms/zh-CN/menu-option.md)
+- [option](https://varletjs.org/llms/zh-CN/option.md)
+- [radio](https://varletjs.org/llms/zh-CN/radio.md)
+- [rail-navigation-item](https://varletjs.org/llms/zh-CN/rail-navigation-item.md)
+- [segmented-button](https://varletjs.org/llms/zh-CN/segmented-button.md)
+- [step](https://varletjs.org/llms/zh-CN/step.md)
+- [轮播项](https://varletjs.org/llms/zh-CN/swipe-item.md)
+- [tab](https://varletjs.org/llms/zh-CN/tab.md)
+- [tab-item](https://varletjs.org/llms/zh-CN/tab-item.md)
+- [tabs-items](https://varletjs.org/llms/zh-CN/tabs-items.md)
+
+## Optional
+
+- [所有页面合集](https://varletjs.org/llms/zh-CN/llms-full.txt)

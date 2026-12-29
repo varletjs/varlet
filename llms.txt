@@ -1,0 +1,147 @@
+# Varlet
+
+> Varlet UI is a Material design component library developed based on Vue3, supporting mobile and desktop, developed and maintained by varletjs organization. Support Typescript, import on demand, dark mode, theme customization, internationalization, and provide VSCode plugin to ensure a good development experience.
+
+Each link below is the Markdown version of a documentation page. 中文: https://varletjs.org/llms/zh-CN/llms.txt
+
+## Developer Guide
+
+- [Basic Introduce](https://varletjs.org/llms/en-US/home.md): Varlet is a Vue3 component library based on Material Design 2 and 3, supporting mobile and desktop, developed and maintained by varletjs organization.
+- [Quick Start](https://varletjs.org/llms/en-US/quickstart.md): Here are the most basic ways to access component libraries in common development patterns.
+- [Import On Demand](https://varletjs.org/llms/en-US/importOnDemand.md): On-demand import avoids the full import of components, which can effectively reduce the size of the release package.
+- [Browser Adaptation](https://varletjs.org/llms/en-US/browserAdaptation.md): The component library provides mobile and desktop adaptations, scheme varlet-touch-emulator is used for mobile terminal adaptation, scheme varlet-touch-emulator is used for mobile terminal adaptation.
+- [Theme Customization](https://varletjs.org/llms/en-US/themes.md): The component library organizes styles through css variables.
+- [Locale](https://varletjs.org/llms/en-US/locale.md): Component library uses Chinese as the default language, support multi-language switch.
+- [Server-Side Rendering](https://varletjs.org/llms/en-US/serverSideRendering.md): Here we introduce you to the basic way of introducing Varlet into Nuxt.
+- [Zod Validation](https://varletjs.org/llms/en-US/zodValidation.md): We support form validation based on Zod in 3.5.0+.
+- [Atomic CSS Support](https://varletjs.org/llms/en-US/atomicCssSupport.md): We've provided common CSS atomization framework presets, made it easier to access the component library's underlying style variables, and standardized page responsiveness breakpoints.
+- [VSCode Extension](https://varletjs.org/llms/en-US/extension.md): For a better development experience, we built a VSCode plugin.
+- [Defaults Customization](https://varletjs.org/llms/en-US/defaultsCustomization.md): The component library provides the ability to customize the default values of component props.
+- [Design Resources](https://varletjs.org/llms/en-US/designResources.md): We provide design resources for designers, you can select the required resources on this page to download.
+- [Components Library Tools](https://varletjs.org/llms/en-US/cli.md): The out-of-the-box Vue3 component library rapid prototyping tool provides a series of commands and tools to solve the problem of component library development.
+- [Migrate from 2.x](https://varletjs.org/llms/en-US/migrationGuide.md): This section mainly introduces the considerations for migrating from 2.x to 3.x
+- [LLMs Docs](https://varletjs.org/llms/en-US/llms.md): Varlet provides plain-text and Markdown documentation following the llms.txt specification so large language models and AI coding tools can read and retrieve component docs directly.
+
+## Basic Components
+
+- [StyleProvider](https://varletjs.org/llms/en-US/style-provider.md): Style variables can be easily mounted through the StyleProvider component.
+- [Button](https://varletjs.org/llms/en-US/button.md): Button component for triggering actions.
+- [Fab](https://varletjs.org/llms/en-US/fab.md): The floating action button component, press to display a group of action buttons.
+- [Breadcrumbs](https://varletjs.org/llms/en-US/breadcrumbs.md): Used to display information hierarchically.
+- [Link](https://varletjs.org/llms/en-US/link.md): Link component for hyperlink to web pages.
+- [Cell](https://varletjs.org/llms/en-US/cell.md): The cell is a single display item in the list.
+- [Icon](https://varletjs.org/llms/en-US/icon.md): Font based icon library, also support web images.
+- [Image](https://varletjs.org/llms/en-US/image.md): Components provide more convenient size, fill mode, rounded corner Settings, ripple effect enhanced picture click interactive experience.
+- [Avatar](https://varletjs.org/llms/en-US/avatar.md): Used as avatar display, supporting images, icons and characters.
+- [Loading](https://varletjs.org/llms/en-US/loading.md): Loading component for performing animations when data is loaded.
+- [Chip](https://varletjs.org/llms/en-US/chip.md): Chip component, used to display some items, and supports closing items.
+- [Badge](https://varletjs.org/llms/en-US/badge.md): A red dot, number, or text that appears in the upper corner of an icon or text indicates that there is new content or pending information.
+- [Ellipsis](https://varletjs.org/llms/en-US/ellipsis.md): Mainly used to omit single-line text and multi-line text.
+- [ShimmerText](https://varletjs.org/llms/en-US/shimmer-text.md): Text with a shimmer animation, useful for indicating that content is being generated or processed.
+- [Paper](https://varletjs.org/llms/en-US/paper.md): An easier container using elevation and water effects.
+- [Elevation](https://varletjs.org/llms/en-US/styles.md): The component library provides a shadow elevation effect based on the Material specification to represent the dimensionality of an element.
+
+## Display Components
+
+- [Skeleton](https://varletjs.org/llms/en-US/skeleton.md): Display some space occupying elements with transition effect to optimize the loading process.
+- [Collapse](https://varletjs.org/llms/en-US/collapse.md): A content area which can be collapsed and expanded.
+- [CollapseTransition](https://varletjs.org/llms/en-US/collapse-transition.md): Transition animation of collapse and expansion.
+- [Space](https://varletjs.org/llms/en-US/space.md): The component library provides two auxiliary layout components, <var-space>, so that you can do flex layout more efficiently.
+- [Layout](https://varletjs.org/llms/en-US/row.md): The component library provides two auxiliary layout components, <var-row/> and <var-col/>, so that you can layout more efficiently.
+- [Sticky](https://varletjs.org/llms/en-US/sticky.md): The sticky layout uses the scroll layout mode that listens to container scroll events by default.
+- [Progress](https://varletjs.org/llms/en-US/progress.md): Display the current progress of an operation flow.
+- [List](https://varletjs.org/llms/en-US/list.md): Unlimited scroll load list, touch bottom load, support manual check position load.
+- [Swipe](https://varletjs.org/llms/en-US/swipe.md): Displays a collection of items that can be scrolled and scrolled across the screen.
+- [Steps](https://varletjs.org/llms/en-US/steps.md): Steps is a navigation bar that guides users through the steps of a task.
+- [ImagePreview](https://varletjs.org/llms/en-US/image-preview.md): Image-Preview, Support double-click magnification, Support function call and component call two ways.
+- [Card](https://varletjs.org/llms/en-US/card.md): Display content and actions about a single subject.
+- [Result](https://varletjs.org/llms/en-US/result.md): It is used to show the results to users.
+- [Divider](https://varletjs.org/llms/en-US/divider.md): Used to separate parts of a list or layout.
+- [Table](https://varletjs.org/llms/en-US/table.md): A minimal table, when you need to display some data in the form of a table, you may use it.
+- [DataTable](https://varletjs.org/llms/en-US/data-table.md): Data-driven table.
+- [Pagination](https://varletjs.org/llms/en-US/pagination.md): You may need it when you need to process large amounts of data.
+- [Watermark](https://varletjs.org/llms/en-US/watermark.md): Adding text or image watermarks to a certain area of the page can be used to identify copyright and prevent information theft.
+- [Code](https://varletjs.org/llms/en-US/code.md): Code Block component, used for code highlighted
+
+## Navigation Components
+
+- [Tabs](https://varletjs.org/llms/en-US/tabs.md): Use Tabs, Tab to switch between tabbed groups and Use TabsItems, TabItem to achieve view linkage with Tabs.
+- [IndexBar](https://varletjs.org/llms/en-US/index-bar.md): Hyperlinks to scroll on one page.
+- [AppBar](https://varletjs.org/llms/en-US/app-bar.md): Provide navigation function for the page, often used at the top of the page.
+- [BottomNavigation](https://varletjs.org/llms/en-US/bottom-navigation.md): Display navigation and key actions at the bottom of the page.
+- [RailNavigation](https://varletjs.org/llms/en-US/rail-navigation.md): Display page-level navigation destinations on the side of the page.
+- [TreeMenu](https://varletjs.org/llms/en-US/tree-menu.md): A multi-level collapsible menu commonly used as a sidebar navigation.
+
+## Functional Directives
+
+- [Ripple](https://varletjs.org/llms/en-US/ripple.md): When the element is clicked, a water wave spreading effect is generated.
+- [Lazy](https://varletjs.org/llms/en-US/lazy.md): Load when the image is visible.
+- [Hover](https://varletjs.org/llms/en-US/hover.md): Style binding is performed when the pointer hovers the binding element, and the current hovering state can also be obtained through a function, which supports selective enablement on desktop or mobile.
+
+## Action Components
+
+- [Alert](https://varletjs.org/llms/en-US/alert.md): Alerts display brief messages for the user without interrupting their use.
+- [Drag](https://varletjs.org/llms/en-US/drag.md): Make the element draggable freely.
+- [Snackbar](https://varletjs.org/llms/en-US/snackbar.md): Used to display a quick message to a user.
+- [ActionSheet](https://varletjs.org/llms/en-US/action-sheet.md): An action sheet pops up to give the user the ability to select options.
+- [FloatingPanel](https://varletjs.org/llms/en-US/floating-panel.md): A panel floating at the bottom of the page, is often used to provide additional functionality or information, allowing users to freely drag up and down through content.
+- [Dialog](https://varletjs.org/llms/en-US/dialog.md): A dialog pops up to display the content and handle the user interaction.
+- [PullRefresh](https://varletjs.org/llms/en-US/pull-refresh.md): Provides a drop-down refresh interaction.
+- [Overlay](https://varletjs.org/llms/en-US/overlay.md): Create a mask layer to emphasize specific page elements.
+- [Popup](https://varletjs.org/llms/en-US/popup.md): Create a container that can pop up from top, bottom, left, right and center.
+- [Menu](https://varletjs.org/llms/en-US/menu.md): Displays a menu when the element is clicked, and changes the display position of the menu by controlling the placement and offset.
+- [MenuSelect](https://varletjs.org/llms/en-US/menu-select.md): Menu with selector function, some functions are used in the same way as Menu.
+- [Tooltip](https://varletjs.org/llms/en-US/tooltip.md): Displays a tooltip when the element is clicked or hovered, and changes the display position of the tooltip by controlling the placement and offset.
+- [BackTop](https://varletjs.org/llms/en-US/back-top.md): A button to back to top.
+- [LoadingBar](https://varletjs.org/llms/en-US/loading-bar.md): Display loading progress at the top of the page.
+- [CountTo](https://varletjs.org/llms/en-US/count-to.md): Display a number animation transitioning from a start value to a target value.
+- [Countdown](https://varletjs.org/llms/en-US/countdown.md): For real-time display of countdown values, support millisecond precision.
+- [Picker](https://varletjs.org/llms/en-US/picker.md): Two calling methods, function and component, are provided.
+- [DatePicker](https://varletjs.org/llms/en-US/date-picker.md): Used to select a date, month, year, or corresponding range.
+- [TimePicker](https://varletjs.org/llms/en-US/time-picker.md): Used to select time.
+- [Signature](https://varletjs.org/llms/en-US/signature.md): Signature component based on Canvas.
+
+## Form Components
+
+- [Form](https://varletjs.org/llms/en-US/form.md): Provides the ability to control all form components.
+- [Input](https://varletjs.org/llms/en-US/input.md): The behavior of the input box is consistent with the basic content, and the user can always get a string that conforms to the type rule when inputting.
+- [DateInput](https://varletjs.org/llms/en-US/date-input.md): Used to input or select dates.
+- [OtpInput](https://varletjs.org/llms/en-US/otp-input.md): Used for SMS codes, email codes, and other short multi-character verification codes.
+- [AutoComplete](https://varletjs.org/llms/en-US/auto-complete.md): Autocomplete function of input field.
+- [Select](https://varletjs.org/llms/en-US/select.md): Display and select the content through the drop-down menu.
+- [SegmentedButtons](https://varletjs.org/llms/en-US/segmented-buttons.md): Select one or multiple options from a group of button-style alternatives.
+- [Radio](https://varletjs.org/llms/en-US/radio-group.md): Single selection among multiple options.
+- [Checkbox](https://varletjs.org/llms/en-US/checkbox-group.md): A group of options for multiple choices.
+- [Counter](https://varletjs.org/llms/en-US/counter.md): Used to enter or adjust numbers within a certain range.
+- [Switch](https://varletjs.org/llms/en-US/switch.md): Switching Selector.
+- [Slider](https://varletjs.org/llms/en-US/slider.md): Used to take values within a given range.
+- [Rate](https://varletjs.org/llms/en-US/rate.md): Used to rate things.
+- [Uploader](https://varletjs.org/llms/en-US/uploader.md): It provides the ability to read files and preview pictures and videos.
+
+## Other
+
+- [avatar-group](https://varletjs.org/llms/en-US/avatar-group.md)
+- [bottom-navigation-item](https://varletjs.org/llms/en-US/bottom-navigation-item.md)
+- [breadcrumb](https://varletjs.org/llms/en-US/breadcrumb.md)
+- [button-group](https://varletjs.org/llms/en-US/button-group.md)
+- [checkbox](https://varletjs.org/llms/en-US/checkbox.md)
+- [col](https://varletjs.org/llms/en-US/col.md)
+- [collapse-item](https://varletjs.org/llms/en-US/collapse-item.md)
+- [form-details](https://varletjs.org/llms/en-US/form-details.md)
+- [highlighter-provider](https://varletjs.org/llms/en-US/highlighter-provider.md)
+- [index-anchor](https://varletjs.org/llms/en-US/index-anchor.md)
+- [locale-provider](https://varletjs.org/llms/en-US/locale-provider.md)
+- [menu-option](https://varletjs.org/llms/en-US/menu-option.md)
+- [option](https://varletjs.org/llms/en-US/option.md)
+- [radio](https://varletjs.org/llms/en-US/radio.md)
+- [rail-navigation-item](https://varletjs.org/llms/en-US/rail-navigation-item.md)
+- [segmented-button](https://varletjs.org/llms/en-US/segmented-button.md)
+- [step](https://varletjs.org/llms/en-US/step.md)
+- [swipe-item](https://varletjs.org/llms/en-US/swipe-item.md)
+- [tab](https://varletjs.org/llms/en-US/tab.md)
+- [tab-item](https://varletjs.org/llms/en-US/tab-item.md)
+- [tabs-items](https://varletjs.org/llms/en-US/tabs-items.md)
+
+## Optional
+
+- [All pages](https://varletjs.org/llms/en-US/llms-full.txt)
