@@ -148,6 +148,33 @@ test('computeMargin func returns', () => {
 
   expect(
     computeMargin('20px', '20px', {
+      direction: 'row',
+      justify: 'space-between',
+      index: 0,
+      lastIndex: 0,
+    }),
+  ).toBe('calc(20px / 2) calc(20px / 2) calc(20px / 2) 0')
+
+  expect(
+    computeMargin('20px', '20px', {
+      direction: 'row',
+      justify: 'flex-start',
+      index: 0,
+      lastIndex: 1,
+    }),
+  ).toBe('calc(20px / 2) 20px calc(20px / 2) 0')
+
+  expect(
+    computeMargin('20px', '20px', {
+      direction: 'row',
+      justify: 'end',
+      index: 1,
+      lastIndex: 1,
+    }),
+  ).toBe('calc(20px / 2) 0')
+
+  expect(
+    computeMargin('20px', '20px', {
       direction: 'column',
       index: 0,
       lastIndex: 1,
@@ -158,6 +185,15 @@ test('computeMargin func returns', () => {
     computeMargin('20px', '20px', {
       direction: 'column',
       index: 1,
+      lastIndex: 1,
+    }),
+  ).toBe('0')
+
+  expect(
+    computeMargin('20px', '20px', {
+      direction: 'row',
+      justify: 'unknown',
+      index: 0,
       lastIndex: 1,
     }),
   ).toBe('0')
