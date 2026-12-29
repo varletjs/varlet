@@ -1,3 +1,19 @@
+# [3.21.0](https://github.com/varletjs/varlet/compare/v3.20.12...v3.21.0) (2026-12-29)
+
+
+### Bug Fixes
+
+* **collapse-transition:** skip fallback transitionend after unmount ([#2053](https://github.com/varletjs/varlet/issues/2053)) ([ab9b116](https://github.com/varletjs/varlet/commit/ab9b1169fbcc4fc732bdf723b5434fbfad86d216)), closes [#2052](https://github.com/varletjs/varlet/issues/2052)
+* **slider:** keep release values within current bounds ([#2045](https://github.com/varletjs/varlet/issues/2045)) ([d8d0512](https://github.com/varletjs/varlet/commit/d8d0512d45576b833f20097b79eda639e39446d5))
+* **slider:** preserve drag offset after stationary release ([#2047](https://github.com/varletjs/varlet/issues/2047)) ([1c3a77f](https://github.com/varletjs/varlet/commit/1c3a77f9b3b1029e831b7f292af0c2b69ff20e96))
+
+
+### Features
+
+* **cli:** support llms.txt and markdown documentation generation ([#2055](https://github.com/varletjs/varlet/issues/2055)) ([a44f60e](https://github.com/varletjs/varlet/commit/a44f60eb5d61f0a458d3c4913e1eb207c37bd7b1))
+* **date-picker:** support locale title formatters ([#2051](https://github.com/varletjs/varlet/issues/2051)) ([45ae454](https://github.com/varletjs/varlet/commit/45ae454305f1c7e94151c1b54fe0d37307804cff))
+* **locale:** support Arabic language ([#2049](https://github.com/varletjs/varlet/issues/2049)) ([2184c06](https://github.com/varletjs/varlet/commit/2184c06d59b8adf61d2efde2218d153407e7f734)), closes [#1858](https://github.com/varletjs/varlet/issues/1858)
+
 ## [3.20.12](https://github.com/varletjs/varlet/compare/v3.20.11...v3.20.12) (2026-11-22)
 
 
