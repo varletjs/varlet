@@ -140,6 +140,7 @@ export default defineComponent({
       displayTime(remainingTime)
 
       if (remainingTime === 0) {
+        isStart = false
         call(onEnd)
         return
       }

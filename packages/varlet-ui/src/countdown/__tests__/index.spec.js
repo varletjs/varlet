@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, test, vi } from 'vite-plus/test'
-import { createApp } from 'vue'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vite-plus/test'
+import { createApp, h, KeepAlive } from 'vue'
 import Countdown from '..'
 import { delay } from '../../utils/test'
 import VarCountdown from '../Countdown'
@@ -151,6 +151,63 @@ describe('test countdown methods', () => {
 
     await delay(50)
     expect(wrapper.text()).toBe(text)
+
+    wrapper.unmount()
+  })
+})
+
+describe('countdown after it ends', () => {
+  let now = 0
+
+  beforeEach(() => {
+    now = 1000
+    vi.spyOn(performance, 'now').mockImplementation(() => now)
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  test('stays ended when reactivated in keep-alive', async () => {
+    const onEnd = vi.fn()
+    const wrapper = mount({
+      props: { show: { type: Boolean, default: true } },
+      render() {
+        return h(KeepAlive, () => (this.show ? h(VarCountdown, { time: 3000, format: 'ss', onEnd }) : null))
+      },
+    })
+
+    now += 3000
+    await delay(50)
+    expect(wrapper.text()).toBe('00')
+    expect(onEnd).toHaveBeenCalledTimes(1)
+
+    await wrapper.setProps({ show: false })
+    await wrapper.setProps({ show: true })
+    expect(wrapper.text()).toBe('00')
+
+    now += 3000
+    await delay(50)
+    expect(onEnd).toHaveBeenCalledTimes(1)
+
+    wrapper.unmount()
+  })
+
+  test('start method runs the countdown again', async () => {
+    const onEnd = vi.fn()
+    const wrapper = mount(VarCountdown, { props: { time: 3000, format: 'ss', onEnd } })
+
+    now += 3000
+    await delay(50)
+    expect(wrapper.text()).toBe('00')
+
+    wrapper.vm.start()
+    await delay(0)
+    expect(wrapper.text()).toBe('03')
+
+    now += 3000
+    await delay(50)
+    expect(onEnd).toHaveBeenCalledTimes(2)
 
     wrapper.unmount()
   })
