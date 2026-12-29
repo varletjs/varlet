@@ -3,6 +3,7 @@ import { expect, test, vi } from 'vite-plus/test'
 import { createApp } from 'vue'
 import { z } from 'zod'
 import Uploader from '..'
+import { isHTMLSupportImage, isHTMLSupportVideo } from '../../utils/shared'
 import { delay, mockFileReader, mockStubs, triggerKeyboard } from '../../utils/test'
 import VarUploader from '../Uploader'
 
@@ -693,4 +694,13 @@ test('uploader remove button slot', () => {
 
   mockRestoreStubs()
   wrapper.unmount()
+})
+
+test('uploader preview url detection ignores query string and hash', () => {
+  expect(isHTMLSupportImage('https://cdn.example.com/cat.jpg?token=abc')).toBe(true)
+  expect(isHTMLSupportImage('https://cdn.example.com/cat.PNG#preview')).toBe(true)
+  expect(isHTMLSupportVideo('https://cdn.example.com/clip.mp4?token=abc')).toBe(true)
+  expect(isHTMLSupportVideo('https://cdn.example.com/clip.MP4')).toBe(true)
+  expect(isHTMLSupportImage('https://cdn.example.com/cat.txt?file=cat.jpg')).toBe(false)
+  expect(isHTMLSupportVideo('https://cdn.example.com/clip.txt?file=clip.mp4')).toBe(false)
 })

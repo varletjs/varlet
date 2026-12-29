@@ -21,7 +21,10 @@ export const isHTMLSupportImage = (val: unknown): val is string => {
     return false
   }
 
-  return val.startsWith('data:image') || /\.(png|jpg|gif|jpeg|svg|webp|ico)$/i.test(val)
+  // Ignore any query string or hash (e.g. signed CDN urls) when checking the extension
+  const pathname = val.split(/[?#]/)[0]
+
+  return val.startsWith('data:image') || /\.(png|jpg|gif|jpeg|svg|webp|ico)$/i.test(pathname)
 }
 
 export const isHTMLSupportVideo = (val: unknown): val is string => {
@@ -29,7 +32,9 @@ export const isHTMLSupportVideo = (val: unknown): val is string => {
     return false
   }
 
-  return val.startsWith('data:video') || /\.(mp4|webm|ogg)$/.test(val)
+  const pathname = val.split(/[?#]/)[0]
+
+  return val.startsWith('data:video') || /\.(mp4|webm|ogg)$/i.test(pathname)
 }
 
 export const createCache = <T>(max: number): CacheInstance<T> => {
