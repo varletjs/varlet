@@ -86,6 +86,8 @@ This also works with language packs passed to `LocaleProvider`. If the function 
 | `Farsi` | fa-IR | _Locale.faIR_ | `v2.22.0` |
 | `Japanese` | ja-JP | _Locale.jaJP_ | `v3.9.0` |
 | `Arabic` | ar-EG | _Locale.arEG_ | `v3.21.0` |
+| `Turkish` | tr-TR | _Locale.trTR_ | `v3.21.0` |
+| `Azerbaijani` | az-AZ | _Locale.azAZ_ | `v3.21.0` |
 
 ## API
 

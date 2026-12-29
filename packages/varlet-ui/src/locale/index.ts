@@ -2,9 +2,11 @@ import { hasOwn } from '@varlet/shared'
 import { ref, type Ref } from 'vue'
 import { type Month, type Week } from '../date-picker/props'
 import arEG from './ar-EG'
+import azAZ from './az-AZ'
 import enUS from './en-US'
 import faIR from './fa-IR'
 import jaJP from './ja-JP'
+import trTR from './tr-TR'
 import zhCN from './zh-CN'
 import zhHK from './zh-HK'
 import zhTW from './zh-TW'
@@ -116,6 +118,8 @@ export const _LocaleComponent = {
   faIR,
   jaJP,
   arEG,
+  trTR,
+  azAZ,
   messages,
   currentMessage,
   add,
@@ -133,6 +137,8 @@ export default {
   faIR,
   jaJP,
   arEG,
+  trTR,
+  azAZ,
   messages,
   currentMessage,
   add,
