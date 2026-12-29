@@ -782,5 +782,9 @@ export default defineConfig({
   esbuild: {
     target: 'es2016',
   },
+  llms: {
+    enable: false,
+    full: true,
+  },
   directives: [],
 })

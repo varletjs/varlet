@@ -75,6 +75,27 @@ export interface VarletConfigSeo {
   keywords?: string
 }
 
+export interface VarletConfigLlms {
+  /**
+   * @default false
+   * Whether to generate llms.txt and page Markdown files
+   */
+  enable?: boolean
+  /**
+   * Site origin used for links, e.g. 'https://varletjs.org'. Required when enable is true
+   */
+  baseUrl?: string
+  /**
+   * @default true
+   * Whether to generate llms-full.txt
+   */
+  full?: boolean
+  /**
+   * Override one-sentence description per page: descriptions[doc][lang]
+   */
+  descriptions?: Record<string, Partial<Record<'zh-CN' | 'en-US', string>>>
+}
+
 export interface VarletConfigPcIndexPage {
   description?: Record<string, string>
   started?: Record<string, string>
@@ -193,6 +214,7 @@ export interface VarletConfig {
    * Directive folder name for component library.
    */
   directives?: string[]
+  llms?: VarletConfigLlms
   _cf?: string[]
 }
 

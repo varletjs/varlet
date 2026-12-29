@@ -131,6 +131,14 @@ export default defineConfig({
       },
       {
         text: {
+          'zh-CN': 'LLMs 文档',
+          'en-US': 'LLMs Docs',
+        },
+        doc: 'llms',
+        type: 3,
+      },
+      {
+        text: {
           'zh-CN': '基础组件',
           'en-US': 'Basic Components',
         },
@@ -799,5 +807,9 @@ export default defineConfig({
     ],
   },
   copy: [{ from: '../varlet-icons/dist/png', to: './public/icons/png', type: 'folder' }],
+  llms: {
+    enable: true,
+    baseUrl: 'https://varletjs.org',
+  },
   directives: ['ripple', 'lazy', 'hover'],
 })

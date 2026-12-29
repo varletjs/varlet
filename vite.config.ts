@@ -94,6 +94,8 @@ export default defineConfig({
         'packages/varlet-preset-tailwindcss/lib',
         'packages/varlet-preset-unocss/lib',
         'packages/varlet-ui/public/icons',
+        'packages/varlet-ui/public/llms.txt',
+        'packages/varlet-ui/public/llms',
         'packages/varlet-ui-playground/public/varlet.esm.js',
         'packages/varlet-ui-playground/public/varlet-touch-emulator.js',
         'packages/varlet-ui-playground/public/varlet.css',
