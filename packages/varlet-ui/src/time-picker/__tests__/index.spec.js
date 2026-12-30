@@ -102,6 +102,42 @@ test('timePicker max and min', async () => {
   wrapper.unmount()
 })
 
+test('timePicker disables seconds before min when max is not set', async () => {
+  const wrapper = mount(VarTimePicker, {
+    props: {
+      modelValue: '10:20:45',
+      min: '10:20:30',
+      useSeconds: true,
+    },
+  })
+  const getDisabledSeconds = () => wrapper.findAll('.var-time-picker__clock-item--disable').map((item) => item.text())
+
+  await wrapper.findAll('.var-time-picker__title-time .var-time-picker__title-btn')[2].trigger('click')
+  expect(getDisabledSeconds()).toEqual(['00', '05', '10', '15', '20', '25'])
+
+  await wrapper.setProps({ modelValue: '11:20:45' })
+  expect(getDisabledSeconds()).toEqual([])
+  wrapper.unmount()
+})
+
+test('timePicker disables seconds after max only in the hour of max when min is not set', async () => {
+  const wrapper = mount(VarTimePicker, {
+    props: {
+      modelValue: '10:20:15',
+      max: '10:20:30',
+      useSeconds: true,
+    },
+  })
+  const getDisabledSeconds = () => wrapper.findAll('.var-time-picker__clock-item--disable').map((item) => item.text())
+
+  await wrapper.findAll('.var-time-picker__title-time .var-time-picker__title-btn')[2].trigger('click')
+  expect(getDisabledSeconds()).toEqual(['35', '40', '45', '50', '55'])
+
+  await wrapper.setProps({ modelValue: '09:20:15' })
+  expect(getDisabledSeconds()).toEqual([])
+  wrapper.unmount()
+})
+
 test('timePicker useSeconds', () => {
   const wrapper = mount(VarTimePicker, {
     props: {
