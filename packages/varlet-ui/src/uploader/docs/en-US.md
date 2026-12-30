@@ -528,7 +528,7 @@ const files = ref([
 | `cover` | File cover image | _string_ | `-` |
 | `fit` | Cover image fill mode, Optional value is `fill` `contain` `cover` `none` `scale-down` | _string_ | `-` |
 | `state` | File upload state, Optional value is `loading` `success` `error` | _string_ | `-` |
-| `state` | File upload progress, range [0, 100] | _number_ | `-` |
+| `progress` | File upload progress, range [0, 100] | _number_ | `-` |
 
 ### VarFileUtils
 
