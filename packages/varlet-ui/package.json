@@ -72,6 +72,7 @@
     "live-server": "catalog:",
     "shiki": "^1.21.0",
     "typescript": "catalog:",
+    "vite": "catalog:",
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:",

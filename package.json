@@ -32,6 +32,7 @@
     "rattail": "catalog:",
     "tinyexec": "catalog:",
     "typescript": "catalog:",
+    "vite": "catalog:",
     "vite-plus": "catalog:"
   },
   "engines": {
@@ -46,12 +47,10 @@
     },
     "peerDependencyRules": {
       "allowAny": [
-        "vite",
-        "vitest"
+        "vite"
       ],
       "allowedVersions": {
-        "vite": "*",
-        "vitest": "*"
+        "vite": "*"
       }
     }
   }
